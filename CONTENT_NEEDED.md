@@ -66,13 +66,13 @@ Each of these section headings appears only when at least one of its items is ap
 | **Alumni profiles**: photo (optional), name, cohort, leadership track, testimonial (up to 600 characters), optional current role, and **written consent** from each person | None supplied | **Alumni profiles** (`content/alumni/`) |
 | **Program details**: when applications open, and the application link for each track | None supplied; all three tracks show "Applications are not currently open" and "Register your interest" | **Programs (leadership tracks)** (`content/programs/`) |
 
-### Track details drafted for REA review (not on the live site)
+### Track details (approved for the live site on 22 December 2026)
 
-The Programs page has an **"Inside each track"** section. For each of the three tracks it shows **Who it's for**, **What you'll focus on** and **Eligibility**. REA's guide did not supply this, so the developer drafted it on 22 December 2026 from the approved track descriptions. **None of it is REA policy yet.** It is visible only in the preview copy, marked **Needs REA review**, and stays off the live site until approved.
+The Programs page has an **"Inside each track"** section. For each of the three tracks it shows **Who it's for**, **What you'll focus on** and **Eligibility**. REA's guide did not supply this, so the developer drafted it on 22 December 2026 from the approved track descriptions. It was approved for the live site on 22 December 2026, with REA to correct anything that is wrong. **REA should still check every line**, especially Eligibility, because applicants may rely on it.
 
-To review it, open `/admin` → **Track details (who it's for, focus, eligibility)** → choose a track. Then:
+To correct it, open `/admin` → **Track details (who it's for, focus, eligibility)** → choose a track. Then:
 1. Correct, delete or add lines in each list. Empty lists are hidden.
-2. Switch **Approved** on. That track's panel goes live, and the section appears once at least one track is approved.
+2. Publish. To take a track's panel off the site while it is being fixed, switch **Approved** off.
 
 The draft deliberately leaves out specific rules. REA should decide whether to add any of these to **Eligibility**:
 - **Age range**, e.g. 18–35. The African Union's Youth Charter defines youth as 15–35.
