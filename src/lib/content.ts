@@ -1,8 +1,14 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { SHOW_DRAFTS } from 'astro:env/server';
+import { SHOW_DRAFTS, NOINDEX, VERCEL_ENV } from 'astro:env/server';
 import { isPublishable, entryMarker, isValuePublishable, type ItemCollection } from './publishable';
 
 export const showDrafts: boolean = SHOW_DRAFTS;
+
+/**
+ * Search engines may index this build only if it is not a preview:
+ * not a Vercel preview/development deployment, not a drafts build, and NOINDEX is off.
+ */
+export const indexable: boolean = !NOINDEX && !SHOW_DRAFTS && (!VERCEL_ENV || VERCEL_ENV === 'production');
 
 /** An entry ready to render: `draft` is true only for unapproved entries shown in preview mode. */
 export type Visible<C extends ItemCollection> = CollectionEntry<C> & { draft: boolean; marker: string };

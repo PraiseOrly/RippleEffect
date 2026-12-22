@@ -1,7 +1,21 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAV } from '../lib/nav';
+
+interface NavItem {
+  href: string;
+  label: string;
+  button?: boolean;
+}
+const NAV: readonly NavItem[] = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/programs', label: 'Our Programs' },
+  { href: '/partners', label: 'Our Partners' },
+  { href: '/alumni', label: 'Alumni' },
+  { href: '/impact', label: 'Our Impact' },
+  { href: '/get-involved', label: 'Get Involved', button: true },
+];
 
 const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));

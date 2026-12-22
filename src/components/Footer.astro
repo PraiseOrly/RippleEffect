@@ -1,0 +1,167 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import DraftBadge from './DraftBadge.astro';
+import { getSettings, showDrafts } from '../lib/content';
+
+const s = await getSettings();
+const year = new Date().getFullYear();
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/programs', label: 'Our Programs' },
+  { href: '/partners', label: 'Our Partners' },
+  { href: '/alumni', label: 'Alumni' },
+  { href: '/impact', label: 'Our Impact' },
+  { href: '/get-involved', label: 'Get Involved' },
+];
+const hasContact = Boolean(s.email || s.addressText || s.publishedSocials.length);
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/">
+        <Logo width={40} />
+        <span>{s.siteName}</span>
+      </a>
+      <p>{s.tagline}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="footer-h">Explore</h2>
+      <ul class="footer-list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      hasContact && (
+        <div>
+          <h2 class="footer-h">Contact</h2>
+          <ul class="footer-list">
+            {s.email && (
+              <li>
+                <a class="footer-icon-link" href={`mailto:${s.email}`}>
+                  <Icon name="mail" />
+                  {s.email}
+                </a>
+              </li>
+            )}
+            {s.addressText && (
+              <li class="footer-icon-link">
+                <Icon name="pin" />
+                <span>{s.addressText}</span>
+              </li>
+            )}
+            {s.publishedSocials.map((so) => (
+              <li>
+                <a class="footer-icon-link" href={so.url} rel="me noopener">
+                  <Icon name="link" />
+                  {so.label || so.platform}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      showDrafts && s.hasPendingContact && (
+        <div class="is-draft footer-draft" data-entry="settings/contact" data-draft>
+          <h2 class="footer-h">Contact</h2>
+          <p>Contact email, address and social links have not been supplied or approved yet.</p>
+          <DraftBadge />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="wrap footer-base">
+    <p>© {year} {s.siteName}.</p>
+    {s.privacyUrl && <a href={s.privacyUrl}>Privacy policy</a>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--mu);
+    font-size: 0.9375rem;
+    padding: 48px 0 28px;
+  }
+  .footer-grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--tx);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .footer-brand p {
+    margin-top: 12px;
+    max-width: 30ch;
+  }
+  .footer-h {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tx);
+    margin-bottom: 12px;
+  }
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .footer-list a {
+    display: inline-block;
+    padding: 4px 0;
+    text-decoration: none;
+  }
+  .footer-list a:hover {
+    color: var(--tx);
+    text-decoration: underline;
+  }
+  .footer-icon-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-icon-link :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .footer-draft {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .footer-draft p {
+    margin-bottom: 10px;
+  }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+  }
+</style>
