@@ -1,0 +1,7 @@
+node_modules
+_site
+.env
+.env.*
+.git
+test-results
+playwright-report
