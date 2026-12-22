@@ -78,7 +78,12 @@ if (!drafts) {
     const marker = `data-entry="${e.marker}"`;
     for (const p of pages) if (p.html.includes(marker)) problems.push(`${p.file}: unapproved entry ${e.marker} is rendered`);
     // Long text fields of unapproved entries must not leak anywhere (body, meta tags, JSON).
-    const texts = Object.values(e.data).filter((v) => typeof v === 'string' && norm(v).length >= 24);
+    // `track` holds the id of an approved program (used in its URLs), not text of this entry.
+    const texts = Object.entries(e.data)
+      .filter(([k]) => k !== 'track')
+      .map(([, v]) => v)
+      .flatMap((v) => (Array.isArray(v) ? v : [v]))
+      .filter((v) => typeof v === 'string' && norm(v).length >= 24);
     for (const t of texts) {
       for (const p of pages) {
         if (p.decoded.includes(norm(t))) problems.push(`${p.file}: text of unapproved ${e.marker} appears: "${norm(t).slice(0, 60)}…"`);

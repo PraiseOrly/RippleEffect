@@ -77,6 +77,7 @@ collections:
             name: sections
             widget: object
             fields:
+              - { label: "Inside each track", name: trackDetails, widget: object, fields: [{ label: Heading, name: heading, widget: string }, { label: Introduction, name: intro, widget: text, required: false }] }
               - { label: "Leadership journey", name: journey, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
               - { label: "What we offer", name: offerings, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
       - name: partners
@@ -239,9 +240,30 @@ collections:
         default: 100
         hint: "Lower numbers appear first."
       - *approved
-      - { label: "Eligibility criteria", name: eligibility, widget: list, required: false, field: { label: Criterion, name: criterion, widget: string }, hint: "Optional. One criterion per line item." }
       - { label: "Applications", name: applicationStatus, widget: select, default: closed, options: [{ label: "Closed", value: closed }, { label: "Open", value: open }], hint: "When open AND an application link is set, the site shows “Apply to a program”. Otherwise it shows “Register your interest”." }
       - { label: "Application link (https://…)", name: applicationUrl, widget: string, required: false }
+
+  # ---------------------------------------------------------------- Track details
+  - name: trackDetails
+    label: "Track details (who it's for, focus, eligibility)"
+    folder: content/track-details
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: track
+    slug: "{{track}}"
+    summary: "{{track}}"
+    sortable_fields: [order]
+    editor: { preview: false }
+    description: "Shown on the Programs page under “Inside each track”. Each track's details go live only when approved, and only while the track itself is approved."
+    fields:
+      - { label: "Leadership track", name: track, widget: relation, collection: programs, value_field: "{{slug}}", search_fields: [title], display_fields: [title] }
+      - { label: "Short introduction", name: intro, widget: text, required: false }
+      - { label: "Who it's for", name: audience, widget: list, required: false, field: { label: Line, name: line, widget: string }, hint: "One kind of participant per line." }
+      - { label: "What you'll focus on", name: focusAreas, widget: list, required: false, field: { label: Line, name: line, widget: string } }
+      - { label: "Eligibility criteria", name: eligibility, widget: list, required: false, field: { label: Criterion, name: criterion, widget: string }, hint: "One criterion per line. Leave empty to hide the Eligibility column." }
+      - *order
+      - *approved
 
   # ---------------------------------------------------------------- Partners
   - name: partners

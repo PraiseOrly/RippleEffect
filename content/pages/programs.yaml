@@ -3,6 +3,9 @@ seoDescription: "Three pillars, one leadership ecosystem: Technology & Innovatio
 eyebrow: Our Programs
 heading: Three pillars, one leadership ecosystem
 sections:
+  trackDetails:
+    heading: Inside each track
+    intro: Who each track is for, what participants focus on, and who can apply.
   journey:
     heading: The REA Leadership Journey
   offerings:
