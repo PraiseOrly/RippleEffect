@@ -64,33 +64,24 @@ Each of these section headings appears only when at least one of its items is ap
 | **Impact figures**: Young leaders reached, Countries represented, Mentors engaged, Partner institutions. Each needs a verified **value**, a **definition** of what is counted, and an **"as of" date**. | No values. The site never shows sample numbers. | **Impact figures** (`content/metrics/`). The Impact preview on the home page appears once at least one figure is approved. |
 | **Partners**: name, logo (at least 400 px wide), optional description and website, and confirmation that each partnership can be announced | None supplied | **Partners (logos)** (`content/partners/`, logos stored in `content/media/`) |
 | **Alumni profiles**: photo (optional), name, cohort, leadership track, testimonial (up to 600 characters), optional current role, and **written consent** from each person | None supplied | **Alumni profiles** (`content/alumni/`) |
-| **Program details**: eligibility criteria for each track (optional), when applications open, and the application link | None supplied; all three tracks show "Applications are not currently open" and "Register your interest" | **Programs (leadership tracks)** (`content/programs/`) |
+| **Program details**: when applications open, and the application link for each track | None supplied; all three tracks show "Applications are not currently open" and "Register your interest" | **Programs (leadership tracks)** (`content/programs/`) |
 
-### Suggested eligibility criteria (draft, not on the site)
+### Track details drafted for REA review (not on the live site)
 
-REA's guide asks for eligibility criteria for each track but does not give any. The suggestions below are **only a starting point for REA to edit**. They are not REA policy and are **not shown on the website**. Choose or rewrite each line and fill in every **[REA to decide]**. Then add the final criteria in `/admin` under **Programs (leadership tracks) → [track] → Eligibility**, one line per criterion. They appear on the track card straight away, because the tracks themselves are already approved.
+The Programs page has an **"Inside each track"** section. For each of the three tracks it shows **Who it's for**, **What you'll focus on** and **Eligibility**. REA's guide did not supply this, so the developer drafted it on 22 December 2026 from the approved track descriptions. **None of it is REA policy yet.** It is visible only in the preview copy, marked **Needs REA review**, and stays off the live site until approved.
 
-**Criteria shared by all three tracks** (REA to confirm each one):
-- Aged **[REA to decide, e.g. 18–35]**. The African Union's Youth Charter defines youth as 15–35.
-- A citizen or resident of an African country **[REA to decide: any African country, or a list; does diaspora count?]**.
-- Able to commit **[REA to decide: hours per week]** for the length of the program **[REA to decide: weeks or months]**.
-- Able to take part **[REA to decide: online / in person in (city) / both]** in **[REA to decide: language(s)]**.
-- Committed to sharing what they learn with others and staying engaged as REA alumni.
+To review it, open `/admin` → **Track details (who it's for, focus, eligibility)** → choose a track. Then:
+1. Correct, delete or add lines in each list. Empty lists are hidden.
+2. Switch **Approved** on. That track's panel goes live, and the section appears once at least one track is approved.
 
-**Technology & Innovation:**
-- Building, leading or working on a technology product, platform or digital initiative, **[REA to decide: or a student in a technical field?]**.
-- **[REA to decide: minimum experience, e.g. at least one year]**.
-- Focused on solving an African challenge with technology.
-
-**Business & Entrepreneurship:**
-- A founder or co-founder of a business, or an executive or investor early in their career.
-- **[REA to decide: stage of business, e.g. idea / early revenue / growth; any revenue or team-size limits]**.
-- Interested in creating jobs, growing businesses or mobilising capital in Africa.
-
-**Politics & Public Leadership:**
-- Working or volunteering in public service, government, civil society, policy or community leadership.
-- **[REA to decide: minimum experience]**.
-- Willing to take part in a **non-partisan** program. **[REA to decide: may people hold or run for political office while taking part?]**
+The draft deliberately leaves out specific rules. REA should decide whether to add any of these to **Eligibility**:
+- **Age range**, e.g. 18–35. The African Union's Youth Charter defines youth as 15–35.
+- **Countries**: any African country or a set list? Can diaspora apply?
+- **Time commitment**: hours per week and program length.
+- **Format and language**: online, in person (where) or both; which languages.
+- **Minimum experience** for each track. For Technology & Innovation, can students apply?
+- **Business & Entrepreneurship:** which business stages qualify (idea, early revenue, growth), and any limits on revenue or team size.
+- **Politics & Public Leadership:** can people who hold, or are running for, political office take part?
 
 **Also needed before applications open:** application dates for each track, and the application link (a full `https://` address). Until then, all three tracks show "Applications are not currently open" with a "Register your interest" button.
 

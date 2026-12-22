@@ -233,6 +233,11 @@ The site won't publish an approved figure that is missing any of the three. Neve
 
 The site then shows **Apply to a program** buttons that go to that link. Set it back to **Closed** when applications end. Visitors will then see "Applications are not currently open" and a **Register your interest** button.
 
+**Edit who a track is for, its focus areas or its eligibility**
+1. **Track details (who it's for, focus, eligibility)** → choose the track.
+2. Edit the lines in each list. One line is one bullet, and an empty list is hidden.
+3. Switch on **Approved**, then publish. The details appear on the Programs page under "Inside each track".
+
 **Change page text**: open **Page text**, choose the page, edit the heading or introduction, and publish.
 
 **Add contact details or social links**: open **Site settings and contact details**. Each detail has its own **Approved** switch.
