@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "dev:drafts": "SHOW_DRAFTS=true node scripts/dev.js",
-    "build": "eleventy && node scripts/check-drafts.js",
-    "build:drafts": "SHOW_DRAFTS=true eleventy && SHOW_DRAFTS=true node scripts/check-drafts.js",
+    "build": "node scripts/clean.js && eleventy && node scripts/check-drafts.js",
+    "build:drafts": "node scripts/clean.js && SHOW_DRAFTS=true eleventy && SHOW_DRAFTS=true node scripts/check-drafts.js",
     "start": "node server/index.js",
     "check:drafts": "node scripts/check-drafts.js",
     "typecheck": "tsc -p .",

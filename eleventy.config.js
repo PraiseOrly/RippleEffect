@@ -30,7 +30,8 @@ export default function (eleventyConfig) {
 
   /** "/about.html" → "/about", "/index.html" → "/" */
   eleventyConfig.addFilter('cleanUrl', (/** @type {string} */ url) =>
-    url.replace(/index\.html$/, '').replace(/\.html$/, '') || '/',
+    // Pages are written as /about/index.html (served at /about on any static host); canonical form has no trailing slash.
+    url.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/',
   );
   /** True when every entry in a list is awaiting approval (badges the section heading). */
   eleventyConfig.addFilter(

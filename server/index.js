@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * A small, dependency-free Node server for the built site (_site/):
- * - serves the static pages with clean URLs (/about → about.html) and the 404 page,
+ * - serves the static pages with clean URLs (/about → about/index.html) and the 404 page,
  * - POST /api/contact (JSON, used by the form's JavaScript) and GET /api/contact (is sending available?),
  * - POST /get-involved/send (the form without JavaScript: re-renders the page with errors or success),
  * - /api/auth and /api/auth/callback (GitHub sign-in for the CMS editor at /admin).
@@ -99,7 +99,7 @@ async function resolveFile(pathname) {
     return null;
   }
   if (p.includes('\0')) return null;
-  const candidates = p.endsWith('/') ? [p + 'index.html'] : [p, p + '.html'];
+  const candidates = p.endsWith('/') ? [p + 'index.html'] : [p, p + '/index.html', p + '.html'];
   for (const c of candidates) {
     const file = path.join(ROOT, path.normalize(c));
     if (!file.startsWith(ROOT + path.sep)) return null; // path traversal
