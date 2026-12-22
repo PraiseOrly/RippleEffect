@@ -1,0 +1,5 @@
+name: CMS Test Partner
+logo: /media/test-logo.png
+description: Test description added through the CMS.
+order: 100
+approved: true
