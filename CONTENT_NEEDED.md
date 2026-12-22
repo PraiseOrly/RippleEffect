@@ -25,21 +25,21 @@ Everything below is either **missing** or **waiting for REA's approval**. Until 
 | **Theory of Change graphic** (the content guide says REA will provide or approve one) | Missing. The site shows the five steps as a connected flow built from text. | Supply the graphic; developer adds it to the Impact page. |
 | **Photography** of REA participants and events, with consent | Missing. No stock photos of people are used. | Alumni photos go in through the CMS. Other photography needs a design change (developer). |
 
-## 3. Wording waiting for approval
+## 3. Wording approved on 22 December 2026
 
-All of this text is in the site exactly as written in the draft. Approve it as-is (switch **Approved** on), or edit it and then approve it.
+These sections were approved on 22 December 2026, on REA's behalf, using the draft wording and REA's content guide. They now appear on the live site. To change any of them, edit the entry in the CMS. To take one down, switch **Approved** off. The questions further down are still open.
 
-| Section | Items | Where it goes |
+| Section | Items | Where to edit |
 |---|---|---|
 | About: **Vision, Mission, Purpose** | 3 statements | **Vision, mission and purpose** (`content/about-statements/`) |
 | About: **Core values** | Integrity; Service & Impact; Collaboration; Innovation; Inclusion | **Core values** (`content/values/`) |
 | Programs: **The REA Leadership Journey** | Identify, Nurture, Activate, Connect, Amplify | **Leadership journey stages** (`content/journey/`) |
 | Programs: **What we offer** | 8 offerings (Leadership Cohorts … Alumni & Leadership Network) | **What we offer** (`content/offerings/`) |
 | Partners: **Partner types** | 5 types (Universities & Academia … Diaspora & Professional Networks) | **Partner types** (`content/partner-types/`) |
-| Alumni: **Community features** | Continued learning; Alumni-led projects; Mentorship; Communities of practice; Annual leadership gathering. Also confirm which are **Active** and which are **Planned** (all are set to Planned). | **Alumni community features** (`content/alumni-features/`) |
+| Alumni: **Community features** | Continued learning; Alumni-led projects; Mentorship; Communities of practice; Annual leadership gathering. All are shown as **Planned**. Mark the ones already running as **Active**. | **Alumni community features** (`content/alumni-features/`) |
 | Impact: **Theory of Change** | Inputs, Activities, Outputs, Outcomes, Long-term impact | **Theory of Change steps** (`content/theory-of-change/`) |
 
-Section headings that appear only when their items are approved, also editable under **Page text**:
+Each of these section headings appears only when at least one of its items is approved. You can edit them under **Page text**. The last three ("Our partners", "Meet our alumni", "Impact in numbers") stay hidden until REA supplies partners, consented alumni profiles and verified figures.
 - "Vision, mission and purpose"
 - "Our core values"
 - "The REA Leadership Journey"
@@ -55,7 +55,7 @@ Section headings that appear only when their items are approved, also editable u
 
 - **Purpose statement:** the guide asks for vision, mission and core values, but the draft also has a **Purpose** statement. Should it stay?
 - **"What we offer":** the guide lists training, mentorship, workshops/masterclasses, leadership projects, networking, **industry exposure** and ongoing alumni engagement. *Industry exposure* is not among the eight offerings in the draft. Should it be added, and with what wording? The guide also asks REA to **confirm which offerings apply across all programs**.
-- **Theory of Change wording:** the guide describes it as showing how developing emerging leaders leads to individual growth, organizational contribution and wider impact across Africa. Please approve the five-step wording or supply the final narrative.
+- **Theory of Change wording:** the guide describes it as showing how developing emerging leaders leads to individual growth, organizational contribution and wider impact across Africa. The five-step wording is live. Send a final narrative or graphic if you want to replace it.
 
 ## 4. Facts and figures (none supplied)
 
