@@ -21,7 +21,8 @@ for (const path of PAGES) {
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-default\.png$/);
       await expect(page.locator('a.skip-link')).toHaveAttribute('href', '#main');
       await page.waitForLoadState('networkidle');
-      expect(errors).toEqual([]);
+      // The 404 page's own status is reported as a console error by the browser; anything else is a bug.
+      expect(errors.filter((e) => !(path === '/does-not-exist' && /status of 404/.test(e)))).toEqual([]);
     });
 
     for (const theme of THEMES) {

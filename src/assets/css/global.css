@@ -122,6 +122,9 @@
 }
 
 /* ---------- Base ---------- */
+[hidden] {
+  display: none !important;
+}
 *,
 *::before,
 *::after {
