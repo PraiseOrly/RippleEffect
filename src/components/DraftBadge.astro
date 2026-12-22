@@ -1,9 +1,0 @@
----
-/** Shown only in preview builds (SHOW_DRAFTS=true). Never rendered in production. */
-interface Props {
-  label?: string;
-}
-const { label = 'Needs REA review' } = Astro.props;
----
-
-<span class="draft-badge" data-draft>{label}</span>
