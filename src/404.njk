@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+noindex: true
+excludeFromSitemap: true
+eleventyComputed:
+  seoTitle: "{{ rea.pages['not-found'].seoTitle }}"
+  seoDescription: "{{ rea.pages['not-found'].seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{% call ui.pageHero(rea.pages["not-found"]) %}
+  <a class="btn" href="/">Go to the home page</a>
+  <a class="btn btn--outline" href="/programs">Explore our programs</a>
+{% endcall %}

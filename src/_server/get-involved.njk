@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+permalink: /_server/get-involved.html
+canonicalPath: /get-involved
+noindex: true
+navKey: /get-involved
+excludeFromSitemap: true
+eleventyComputed:
+  seoTitle: "{{ rea.pages['get-involved'].seoTitle }}"
+  seoDescription: "{{ rea.pages['get-involved'].seoDescription }}"
+---
+{#- Page shell for the server's no-JavaScript form result. The server swaps the marker below for the
+    form, re-rendered with the visitor's input and errors (or the success message). Never served directly. -#}
+{%- set formHtml = "<!--CONTACT_FORM-->" -%}
+{% include "partials/get-involved-body.njk" %}

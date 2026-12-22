@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+permalink: /programs.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.programs.seoTitle }}"
+  seoDescription: "{{ rea.pages.programs.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{%- set page_ = rea.pages.programs -%}
+{%- set S = page_.sections -%}
+{%- set I = rea.items -%}
+
+{{ ui.pageHero(page_) }}
+
+{%- if I.programs.length %}
+<section id="applications" class="section" aria-label="Leadership tracks and applications">
+  <div class="wrap">
+    {{ ui.trackCards(I.programs, true, 2) }}
+  </div>
+</section>
+{%- endif %}
+
+{%- if I.journey.length and S.journey %}
+{{ ui.sectionOpen("journey", S.journey.heading, "", S.journey.intro, true, I.journey | allDrafts) }}
+  {{ ui.steps(I.journey) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.offerings.length and S.offerings %}
+{{ ui.sectionOpen("offerings", S.offerings.heading, "", S.offerings.intro, false, I.offerings | allDrafts) }}
+  {{ ui.simpleCards(I.offerings) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{{ ui.getInvolvedBand() }}

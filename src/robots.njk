@@ -1,0 +1,15 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- if env.indexable -%}
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: {{ env.siteUrl }}/sitemap.xml
+{%- else -%}
+# Preview or drafts build: keep this site out of search engines.
+User-agent: *
+Disallow: /
+{%- endif %}

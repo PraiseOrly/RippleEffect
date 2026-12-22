@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+permalink: /partners.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.partners.seoTitle }}"
+  seoDescription: "{{ rea.pages.partners.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{%- set page_ = rea.pages.partners -%}
+{%- set S = page_.sections -%}
+{%- set I = rea.items -%}
+
+{% call ui.pageHero(page_) %}
+  {%- for c in page_.ctas %}<a class="btn" href="{{ c.href }}">{{ c.label }}</a>{% endfor %}
+{% endcall %}
+
+{%- if I.partnerTypes.length and S.types %}
+{{ ui.sectionOpen("partner-types", S.types.heading, "", S.types.intro, false, I.partnerTypes | allDrafts) }}
+  {{ ui.simpleCards(I.partnerTypes) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.partners.length and S.logos %}
+{{ ui.sectionOpen("our-partners", S.logos.heading, "", S.logos.intro, true, I.partners | allDrafts) }}
+  {{ ui.partnerLogos(I.partners) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{{ ui.getInvolvedBand(true) }}

@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+permalink: /alumni.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.alumni.seoTitle }}"
+  seoDescription: "{{ rea.pages.alumni.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{%- set page_ = rea.pages.alumni -%}
+{%- set S = page_.sections -%}
+{%- set I = rea.items -%}
+
+{{ ui.pageHero(page_) }}
+
+{%- if I.alumni.length and S.profiles %}
+{{ ui.sectionOpen("profiles", S.profiles.heading, "", S.profiles.intro, false, I.alumni | allDrafts) }}
+  {{ ui.alumniCards(I.alumni) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.alumniFeatures.length and S.features %}
+{{ ui.sectionOpen("community", S.features.heading, "", S.features.intro, true, I.alumniFeatures | allDrafts) }}
+  <ul class="grid features" role="list">
+  {%- for f in I.alumniFeatures %}
+    <li class="card feature{% if f.draft %} is-draft{% endif %}" {{ ui.entryAttrs(f) }}>
+      {%- if f.draft %}{{ ui.badge() }}{% endif %}
+      {{ ui.icon("ring", "ring-dot") }}
+      <h3>{{ f.data.title }}</h3>
+      <p><span class="status{% if f.data.status == 'active' %} status--active{% endif %}">{{ "Active" if f.data.status == "active" else "Planned" }}</span></p>
+    </li>
+  {%- endfor %}
+  </ul>
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{{ ui.getInvolvedBand() }}

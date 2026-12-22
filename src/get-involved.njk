@@ -1,0 +1,9 @@
+---
+layout: layouts/base.njk
+permalink: /get-involved.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages['get-involved'].seoTitle }}"
+  seoDescription: "{{ rea.pages['get-involved'].seoDescription }}"
+---
+{%- set formHtml %}{% contactForm rea.settings.privacyUrl %}{% endset -%}
+{% include "partials/get-involved-body.njk" %}

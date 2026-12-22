@@ -1,0 +1,26 @@
+{#- Shared by /get-involved (static) and the server's no-JavaScript form result page. Expects `formHtml`. -#}
+{%- import "macros.njk" as ui with context -%}
+{%- set gi = rea.pages["get-involved"] -%}
+{%- set s = rea.settings -%}
+
+{% call ui.pageHero(gi) %}
+  {{ ui.applyButton(false, true) }}
+  {%- for c in gi.ctas %}<a class="btn btn--outline" href="{{ c.href }}">{{ c.label }}</a>{% endfor %}
+{% endcall %}
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="wrap contact-layout">
+    <div class="section__head">
+      <h2 id="contact-title">{{ gi.sections.form.heading if gi.sections.form else "Contact us" }}</h2>
+      {%- if gi.sections.form and gi.sections.form.intro %}<p class="lead">{{ gi.sections.form.intro }}</p>{% endif %}
+      {%- if s.email or s.addressText %}
+      <ul class="footer-list contact-details">
+        {%- if s.email %}<li><a class="footer-icon-link" href="mailto:{{ s.email }}">{{ ui.icon("mail") }}{{ s.email }}</a></li>{% endif %}
+        {%- if s.addressText %}<li class="footer-icon-link">{{ ui.icon("pin") }}<span>{{ s.addressText }}</span></li>{% endif %}
+      </ul>
+      {%- endif %}
+    </div>
+    <div>{{ formHtml | safe }}</div>
+  </div>
+</section>
+<script type="module" src="/assets/js/contact-form.js?v={{ env.version }}"></script>

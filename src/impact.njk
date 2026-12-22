@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /impact.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.impact.seoTitle }}"
+  seoDescription: "{{ rea.pages.impact.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{%- set page_ = rea.pages.impact -%}
+{%- set S = page_.sections -%}
+{%- set I = rea.items -%}
+
+{{ ui.pageHero(page_) }}
+
+{%- if I.metrics.length and S.metrics %}
+{{ ui.sectionOpen("figures", S.metrics.heading, "", S.metrics.intro, false, I.metrics | allDrafts) }}
+  {{ ui.metricCards(I.metrics) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.theoryOfChange.length and S.theoryOfChange %}
+{{ ui.sectionOpen("theory-of-change", S.theoryOfChange.heading, "", S.theoryOfChange.intro, true, I.theoryOfChange | allDrafts) }}
+  {{ ui.steps(I.theoryOfChange, "flow") }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{{ ui.getInvolvedBand() }}

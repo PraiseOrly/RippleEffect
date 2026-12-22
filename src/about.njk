@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: /about.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.about.seoTitle }}"
+  seoDescription: "{{ rea.pages.about.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{%- set page_ = rea.pages.about -%}
+{%- set S = page_.sections -%}
+{%- set I = rea.items -%}
+
+{{ ui.pageHero(page_) }}
+
+{%- if I.aboutStatements.length and S.statements %}
+{{ ui.sectionOpen("vision", S.statements.heading, "", S.statements.intro, false, I.aboutStatements | allDrafts) }}
+  <ul class="grid grid--3" role="list">
+  {%- for st in I.aboutStatements %}
+    <li class="card statement{% if st.draft %} is-draft{% endif %}" {{ ui.entryAttrs(st) }}>
+      {%- if st.draft %}{{ ui.badge() }}{% endif %}
+      <h3>{{ st.data.label }}</h3>
+      <p>{{ st.data.text }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.values.length and S.values %}
+{{ ui.sectionOpen("values", S.values.heading, "", S.values.intro, true, I.values | allDrafts) }}
+  <ul class="chips" role="list">
+  {%- for v in I.values %}
+    <li class="chip{% if v.draft %} is-draft{% endif %}" {{ ui.entryAttrs(v) }}>{{ v.data.name }}{% if v.draft %} {{ ui.badge() }}{% endif %}</li>
+  {%- endfor %}
+  </ul>
+{{ ui.sectionClose() }}
+{%- endif %}
+
+{%- if I.programs.length %}
+{{ ui.sectionOpen("tracks", rea.pages.programs.heading, rea.pages.programs.eyebrow) }}
+  {{ ui.trackCards(I.programs) }}
+{{ ui.sectionClose('<a class="text-link" href="/programs">Explore our programs</a>') }}
+{%- endif %}
+
+{{ ui.getInvolvedBand() }}
