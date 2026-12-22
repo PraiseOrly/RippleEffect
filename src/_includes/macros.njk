@@ -1,0 +1,236 @@
+{# ==========================================================================
+   Reusable building blocks. Import with:
+   {% import "macros.njk" as ui with context %}
+   Every rendered entry carries data-entry="<collection>/<id>"; drafts also carry
+   data-draft and a "Needs REA review" badge. Neither ever reaches the live site:
+   unapproved entries are removed in src/_data/content.js unless SHOW_DRAFTS=true.
+   ========================================================================== #}
+
+{% macro badge(label="Needs REA review") -%}
+<span class="draft-badge" data-draft>{{ label }}</span>
+{%- endmacro %}
+
+{# Attributes for an entry's outer element. #}
+{% macro entryAttrs(e) -%}
+data-entry="{{ e.marker }}"{% if e.draft %} data-draft{% endif %}
+{%- endmacro %}
+
+{% macro ripple(id, rings=5, inner=64, pulse=false, cls="") -%}
+{%- set step = (196 - inner) / (rings - 1 if rings > 1 else 1) -%}
+<svg class="ripple {{ cls }}" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="rg-{{ id }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g1)"></stop><stop offset="0.5" stop-color="var(--g3)"></stop><stop offset="1" stop-color="var(--g4)"></stop></linearGradient></defs>
+  <g stroke="url(#rg-{{ id }})" stroke-width="1.5">
+    {%- for i in range(0, rings) %}
+    <circle cx="200" cy="200" r="{{ (inner + i * step) | round }}" opacity="{{ (0.9 - i * (0.6 / rings)) | round(2) }}"></circle>
+    {%- endfor %}
+    {%- if pulse %}<circle class="ripple__pulse" cx="200" cy="200" r="{{ inner }}"></circle>{% endif %}
+  </g>
+</svg>
+{%- endmacro %}
+
+{% macro icon(name, cls="") -%}
+<svg class="{{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == "technology" %}<rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+{%- elif name == "business" %}<rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path>
+{%- elif name == "public" %}<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6z"></path>
+{%- elif name == "ring" %}<circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+{%- elif name == "menu" %}<path d="M4 7h16M4 12h16M4 17h16"></path>
+{%- elif name == "close" %}<path d="M6 6l12 12M18 6L6 18"></path>
+{%- elif name == "sun" %}<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+{%- elif name == "moon" %}<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+{%- elif name == "mail" %}<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path>
+{%- elif name == "pin" %}<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle>
+{%- elif name == "link" %}<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{# The REA mark: both theme variants, CSS shows the right one. Never wider than 95 CSS px (source is 190×200). #}
+{% macro logo(set, alt="", eager=false, cls="") -%}
+<span class="logo {{ cls }}" style="--logo-w:{{ set.light.width }}px">
+  <img class="logo__light" src="{{ set.light.src }}" srcset="{{ set.light.srcset }}" width="{{ set.light.width }}" height="{{ set.light.height }}" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  <img class="logo__dark" src="{{ set.dark.src }}" srcset="{{ set.dark.srcset }}" width="{{ set.dark.width }}" height="{{ set.dark.height }}" alt="" {% if eager %}{% else %}loading="lazy"{% endif %} decoding="async">
+</span>
+{%- endmacro %}
+
+{# Page section with optional eyebrow/heading/intro. Callers skip it entirely when it has nothing to show. #}
+{% macro sectionOpen(id, heading="", eyebrow="", intro="", alt=false, draft=false) -%}
+<section id="{{ id }}" class="section{% if alt %} section--alt{% endif %}"{% if heading %} aria-labelledby="{{ id }}-title"{% endif %}>
+  <div class="wrap">
+    {%- if eyebrow or heading or intro %}
+    <div class="section__head">
+      {%- if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+      {%- if heading %}<h2 id="{{ id }}-title">{{ heading }}{% if draft %} {{ badge() }}{% endif %}</h2>{% endif %}
+      {%- if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+    </div>
+    {%- endif %}
+    <div class="{% if heading or intro %}section__body{% endif %}">
+{%- endmacro %}
+
+{% macro sectionClose(foot="") -%}
+    </div>
+    {%- if foot %}<div class="section__foot">{{ foot | safe }}</div>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro pageHero(page) -%}
+{%- set parts = page.heading | splitHighlight(page.headingHighlight) -%}
+<section class="page-hero">
+  {{ ripple("page-hero", 6, 40, false, "page-hero__rings") }}
+  <div class="wrap page-hero__inner">
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1>{{ parts[0] }}{% if parts[1] %}<span class="gt">{{ parts[1] }}</span>{% endif %}</h1>
+    {%- if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+    {%- if caller %}<div class="btn-row page-hero__actions">{{ caller() }}</div>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{# Application rules for one program. #}
+{% macro programApply(p) -%}
+<div class="apply">
+{%- if p.data.applicationStatus == "open" and p.data.applicationUrl %}
+  <p class="apply__status"><span class="status status--active">Applications open</span></p>
+  <a class="btn" href="{{ p.data.applicationUrl }}" rel="noopener">Apply to a program<span class="sr-only">: {{ p.data.title }}</span></a>
+{%- else %}
+  <p class="apply__status">Applications are not currently open.</p>
+  <a class="btn btn--outline" href="/get-involved?type=program#contact">Register your interest<span class="sr-only"> in {{ p.data.title }}</span></a>
+{%- endif %}
+</div>
+{%- endmacro %}
+
+{# Site-wide "Apply to a program" action. #}
+{% macro applyButton(outline=false, showStatus=false) -%}
+{%- if content.apply.open %}
+<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ content.apply.href }}"{% if content.apply.external %} rel="noopener"{% endif %}>Apply to a program</a>
+{%- else %}
+{%- if showStatus %}<p class="apply-note">Applications are not currently open.</p>{% endif %}
+<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ content.apply.href }}">Register your interest</a>
+{%- endif %}
+{%- endmacro %}
+
+{% macro trackCards(programs, full=false, level=3) -%}
+{%- set sub = level + 1 -%}
+<ul class="grid grid--3 tracks" role="list">
+{%- for p in programs %}
+  <li{% if full %} id="{{ p.id }}"{% endif %} class="card track{% if p.draft %} is-draft{% endif %}" {{ entryAttrs(p) }}>
+    {%- if p.draft %}{{ badge() }}{% endif %}
+    <div class="icon-tile">{{ icon(p.data.icon) }}</div>
+    <h{{ level }}>{{ p.data.title }}</h{{ level }}>
+    <p>{{ p.data.summary }}</p>
+    {%- if full and p.data.eligibility.length %}
+    <div class="track__elig">
+      <h{{ sub }}>Eligibility</h{{ sub }}>
+      <ul>{% for e in p.data.eligibility %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
+    {%- if full %}{{ programApply(p) }}{% endif %}
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro steps(list, variant="journey") -%}
+<ol class="steps steps--{{ variant }}">
+{%- for s in list %}
+  <li class="steps__item{% if s.draft %} is-draft{% endif %}" {{ entryAttrs(s) }}>
+    <span class="steps__num" aria-hidden="true">{{ loop.index }}</span>
+    <div>
+      <h3 class="steps__title">{{ s.data.title }}</h3>
+      <p>{{ s.data.description }}</p>
+      {%- if s.draft %}{{ badge() }}{% endif %}
+    </div>
+  </li>
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{# Unordered title + description cards (offerings, partner types). Deliberately not numbered. #}
+{% macro simpleCards(list) -%}
+<ul class="grid" role="list">
+{%- for it in list %}
+  <li class="card{% if it.draft %} is-draft{% endif %}" {{ entryAttrs(it) }}>
+    {%- if it.draft %}{{ badge() }}{% endif %}
+    {{ icon("ring", "ring-dot") }}
+    <h3>{{ it.data.title }}</h3>
+    <p>{{ it.data.description }}</p>
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{# Partner logos sit on white tiles in both themes so they stay legible. #}
+{% macro partnerLogos(list, compact=false) -%}
+<ul class="logos{% if compact %} logos--compact{% endif %}" role="list">
+{%- for p in list %}
+  {%- set img %}<img class="logos__img" src="{{ p.img.src }}" srcset="{{ p.img.srcset }}" width="{{ p.img.width }}" height="{{ p.img.height }}" alt="{{ p.data.name }}" loading="lazy" decoding="async">{% endset %}
+  <li class="logos__item{% if p.draft %} is-draft{% endif %}" {{ entryAttrs(p) }}>
+    {%- if p.data.website %}<a class="logos__tile" href="{{ p.data.website }}" rel="noopener">{{ img | safe }}</a>
+    {%- else %}<div class="logos__tile">{{ img | safe }}</div>{% endif %}
+    {%- if not compact and p.data.description %}<p class="logos__desc">{{ p.data.description }}</p>{% endif %}
+    {%- if p.draft %}{{ badge() }}{% endif %}
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{# Alumni: on the live site only approved profiles with confirmed consent. #}
+{% macro alumniCards(list) -%}
+<ul class="grid grid--3" role="list">
+{%- for a in list %}
+  <li class="card alum{% if a.draft %} is-draft{% endif %}" {{ entryAttrs(a) }}>
+    {%- if a.draft %}{{ badge("Needs consent confirmation" if a.data.approved else "Needs REA review") }}{% endif %}
+    <div class="alum__ring">
+    {%- if a.img %}<img class="alum__photo" src="{{ a.img.src }}" srcset="{{ a.img.srcset }}" width="84" height="84" alt="{{ a.data.photoAlt or ('Portrait of ' + a.data.name) }}" loading="lazy" decoding="async">
+    {%- else %}<span class="alum__initials" aria-hidden="true">{{ a.initials }}</span>{% endif %}
+    </div>
+    <h3>{{ a.data.name }}</h3>
+    <p class="alum__meta">{{ a.data.cohort }} · {{ a.trackTitle }}</p>
+    {%- if a.data.currentRole %}<p class="alum__role">{{ a.data.currentRole }}</p>{% endif %}
+    <blockquote class="alum__quote"><p>{{ a.data.testimonial }}</p></blockquote>
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{# Impact figures. A metric without a value never reaches the live site; previews show an em dash, never a sample number. #}
+{% macro metricCards(list) -%}
+<ul class="grid metrics" role="list">
+{%- for m in list %}
+  <li class="card metric{% if m.draft %} is-draft{% endif %}" {{ entryAttrs(m) }}>
+    {%- if m.draft %}{{ badge() }}{% endif %}
+    <p class="metric__value">
+    {%- if m.data.value %}<span class="gt">{{ m.data.value }}</span>
+    {%- else %}<span aria-hidden="true">—</span><span class="metric__missing">Value not supplied yet</span>{% endif %}
+    </p>
+    <h3 class="metric__label">{{ m.data.label }}</h3>
+    {%- if m.data.definition %}<p class="metric__def">{{ m.data.definition }}</p>{% endif %}
+    {%- if m.data.asOf %}<p class="metric__asof">As of <time datetime="{{ m.data.asOf | isoDate }}">{{ m.data.asOf | monthYear }}</time></p>{% endif %}
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{# Closing call to action; copy comes from the Get Involved page entry. #}
+{% macro getInvolvedBand(partnerFirst=false) -%}
+{%- set gi = content.pages["get-involved"] -%}
+<section class="band" aria-labelledby="band-title">
+  {{ ripple("band", 5, 70, false, "band__rings") }}
+  <div class="wrap band__inner">
+    {%- if gi.eyebrow %}<p class="eyebrow">{{ gi.eyebrow }}</p>{% endif %}
+    <h2 id="band-title">{{ gi.heading }}</h2>
+    {%- if gi.intro %}<p class="lead">{{ gi.intro }}</p>{% endif %}
+    <div class="btn-row band__actions">
+    {%- if partnerFirst %}
+      <a class="btn" href="/get-involved?type=partnership#contact">Partner with us</a>
+      {{ applyButton(true) }}
+    {%- else %}
+      {{ applyButton() }}
+      <a class="btn btn--outline" href="/get-involved?type=partnership#contact">Partner with us</a>
+    {%- endif %}
+      <a class="btn btn--outline" href="/get-involved#contact">Contact us</a>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

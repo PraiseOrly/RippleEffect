@@ -1,0 +1,54 @@
+{%- set s = content.settings -%}
+{%- set fullTitle = seoTitle if seoTitle == s.siteName else (seoTitle + " | " + s.siteName) -%}
+{%- set path = canonicalPath or (page.url | cleanUrl) -%}
+{%- set canonical = env.siteUrl + path -%}
+{%- set ogImage = env.siteUrl + "/og-default.png" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#- Apply a saved theme before first paint; otherwise the CSS follows the system setting. #}
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('rea-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ seoDescription }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="{{ 'index, follow' if (env.indexable and not noindex) else 'noindex, nofollow' }}">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#05070a">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ s.siteName }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ seoDescription }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ s.siteName }}: {{ s.tagline }}">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ fullTitle }}">
+  <meta name="twitter:description" content="{{ seoDescription }}">
+  <meta name="twitter:image" content="{{ ogImage }}">
+  <style>{% inlineCss %}</style>
+  <script type="module" src="/assets/js/site.js?v={{ env.version }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {%- if env.showDrafts %}
+  <div class="preview-banner" role="note" data-draft>Preview build: content marked “Needs REA review” is hidden on the live site.</div>
+  {%- endif %}
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+{{ content_html | safe if content_html else layoutContent | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>
