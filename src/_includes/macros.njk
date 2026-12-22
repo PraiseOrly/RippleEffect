@@ -120,16 +120,38 @@ data-entry="{{ e.marker }}"{% if e.draft %} data-draft{% endif %}
     <div class="icon-tile">{{ icon(p.data.icon) }}</div>
     <h{{ level }}>{{ p.data.title }}</h{{ level }}>
     <p>{{ p.data.summary }}</p>
-    {%- if full and p.data.eligibility.length %}
-    <div class="track__elig">
-      <h{{ sub }}>Eligibility</h{{ sub }}>
-      <ul>{% for e in p.data.eligibility %}<li>{{ e }}</li>{% endfor %}</ul>
-    </div>
-    {%- endif %}
     {%- if full %}{{ programApply(p) }}{% endif %}
   </li>
 {%- endfor %}
 </ul>
+{%- endmacro %}
+
+{# One panel per track: who it is for, focus areas and eligibility. Each list is optional. #}
+{% macro trackDetails(list) -%}
+<div class="track-details">
+{%- for d in list %}
+  <article id="{{ d.data.track }}-details" class="card track-detail{% if d.draft %} is-draft{% endif %}" aria-labelledby="{{ d.data.track }}-details-title" {{ entryAttrs(d) }}>
+    {%- if d.draft %}{{ badge() }}{% endif %}
+    <header class="track-detail__head">
+      <div class="icon-tile">{{ icon(d.trackIcon) }}</div>
+      <div>
+        <h3 id="{{ d.data.track }}-details-title">{{ d.trackTitle }}</h3>
+        {%- if d.data.intro %}<p class="track-detail__intro">{{ d.data.intro }}</p>{% endif %}
+      </div>
+    </header>
+    <div class="track-detail__cols">
+      {%- for col in [["Who it’s for", d.data.audience], ["What you’ll focus on", d.data.focusAreas], ["Eligibility", d.data.eligibility]] %}
+      {%- if col[1].length %}
+      <div>
+        <h4>{{ col[0] }}</h4>
+        <ul>{% for line in col[1] %}<li>{{ line }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </article>
+{%- endfor %}
+</div>
 {%- endmacro %}
 
 {% macro steps(list, variant="journey") -%}

@@ -65,6 +65,14 @@ export default async function () {
     p.img = await optimise(mediaFile(p.data.logo, `content/partners/${p.id}.yaml`), 200);
   }
   const trackTitles = Object.fromEntries(items.programs.map((p) => [p.id, p.data.title]));
+  // Details are shown only for tracks that are themselves visible.
+  const visibleTracks = new Map(visible.programs.map((p) => [p.id, p]));
+  visible.trackDetails = visible.trackDetails.filter((d) => visibleTracks.has(d.data.track));
+  for (const d of visible.trackDetails) {
+    const track = /** @type {import('../../lib/content-store.js').Entry} */ (visibleTracks.get(d.data.track));
+    d.trackTitle = track.data.title;
+    d.trackIcon = track.data.icon;
+  }
   for (const a of visible.alumni) {
     if (a.data.photo) a.img = await optimise(mediaFile(a.data.photo, `content/alumni/${a.id}.yaml`), 84);
     a.trackTitle = trackTitles[a.data.track];

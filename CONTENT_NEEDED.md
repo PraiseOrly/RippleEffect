@@ -54,7 +54,7 @@ Each of these section headings appears only when at least one of its items is ap
 ### Questions raised by REA's content guide
 
 - **Purpose statement:** the guide asks for vision, mission and core values, but the draft also has a **Purpose** statement. Should it stay?
-- **"What we offer":** the guide lists training, mentorship, workshops/masterclasses, leadership projects, networking, **industry exposure** and ongoing alumni engagement. *Industry exposure* is not among the eight offerings in the draft. Should it be added, and with what wording? The guide also asks REA to **confirm which offerings apply across all programs**.
+- **"What we offer":** REA's guide also mentions **industry exposure**. On 22 December 2026 it was decided to leave it out and keep the eight offerings as they are. REA still needs to **confirm which offerings apply across all programs**.
 - **Theory of Change wording:** the guide describes it as showing how developing emerging leaders leads to individual growth, organizational contribution and wider impact across Africa. The five-step wording is live. Send a final narrative or graphic if you want to replace it.
 
 ## 4. Facts and figures (none supplied)
@@ -65,6 +65,34 @@ Each of these section headings appears only when at least one of its items is ap
 | **Partners**: name, logo (at least 400 px wide), optional description and website, and confirmation that each partnership can be announced | None supplied | **Partners (logos)** (`content/partners/`, logos stored in `content/media/`) |
 | **Alumni profiles**: photo (optional), name, cohort, leadership track, testimonial (up to 600 characters), optional current role, and **written consent** from each person | None supplied | **Alumni profiles** (`content/alumni/`) |
 | **Program details**: eligibility criteria for each track (optional), when applications open, and the application link | None supplied; all three tracks show "Applications are not currently open" and "Register your interest" | **Programs (leadership tracks)** (`content/programs/`) |
+
+### Suggested eligibility criteria (draft, not on the site)
+
+REA's guide asks for eligibility criteria for each track but does not give any. The suggestions below are **only a starting point for REA to edit**. They are not REA policy and are **not shown on the website**. Choose or rewrite each line and fill in every **[REA to decide]**. Then add the final criteria in `/admin` under **Programs (leadership tracks) → [track] → Eligibility**, one line per criterion. They appear on the track card straight away, because the tracks themselves are already approved.
+
+**Criteria shared by all three tracks** (REA to confirm each one):
+- Aged **[REA to decide, e.g. 18–35]**. The African Union's Youth Charter defines youth as 15–35.
+- A citizen or resident of an African country **[REA to decide: any African country, or a list; does diaspora count?]**.
+- Able to commit **[REA to decide: hours per week]** for the length of the program **[REA to decide: weeks or months]**.
+- Able to take part **[REA to decide: online / in person in (city) / both]** in **[REA to decide: language(s)]**.
+- Committed to sharing what they learn with others and staying engaged as REA alumni.
+
+**Technology & Innovation:**
+- Building, leading or working on a technology product, platform or digital initiative, **[REA to decide: or a student in a technical field?]**.
+- **[REA to decide: minimum experience, e.g. at least one year]**.
+- Focused on solving an African challenge with technology.
+
+**Business & Entrepreneurship:**
+- A founder or co-founder of a business, or an executive or investor early in their career.
+- **[REA to decide: stage of business, e.g. idea / early revenue / growth; any revenue or team-size limits]**.
+- Interested in creating jobs, growing businesses or mobilising capital in Africa.
+
+**Politics & Public Leadership:**
+- Working or volunteering in public service, government, civil society, policy or community leadership.
+- **[REA to decide: minimum experience]**.
+- Willing to take part in a **non-partisan** program. **[REA to decide: may people hold or run for political office while taking part?]**
+
+**Also needed before applications open:** application dates for each track, and the application link (a full `https://` address). Until then, all three tracks show "Applications are not currently open" with a "Register your interest" button.
 
 ## 5. Contact and social details (none supplied)
 

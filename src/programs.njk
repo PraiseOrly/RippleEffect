@@ -20,6 +20,12 @@ eleventyComputed:
 </section>
 {%- endif %}
 
+{%- if I.trackDetails.length and S.trackDetails %}
+{{ ui.sectionOpen("track-details", S.trackDetails.heading, "", S.trackDetails.intro, false, I.trackDetails | allDrafts) }}
+  {{ ui.trackDetails(I.trackDetails) }}
+{{ ui.sectionClose() }}
+{%- endif %}
+
 {%- if I.journey.length and S.journey %}
 {{ ui.sectionOpen("journey", S.journey.heading, "", S.journey.intro, true, I.journey | allDrafts) }}
   {{ ui.steps(I.journey) }}

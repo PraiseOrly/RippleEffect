@@ -839,17 +839,55 @@ main:focus {
 .track > p {
   margin-bottom: 18px;
 }
-.track__elig {
-  margin-bottom: 4px;
+/* ---------- Track details ---------- */
+.track-details {
+  display: grid;
+  gap: 20px;
 }
-.track__elig :is(h3, h4) {
-  font-size: 0.9375rem;
+.track-detail {
+  scroll-margin-top: 90px;
 }
-.track__elig ul {
-  margin: 6px 0 0;
+.track-detail__head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.track-detail__head .icon-tile {
+  flex: none;
+  margin-bottom: 0;
+}
+.track-detail__head h3 {
+  font-size: 1.25rem;
+  margin-top: 10px;
+}
+.track-detail__intro {
+  color: var(--mu);
+  margin-top: 6px;
+  max-width: 62ch;
+}
+.track-detail__cols {
+  display: grid;
+  gap: 20px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.track-detail__cols h4 {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--g1);
+}
+.track-detail__cols ul {
+  margin: 10px 0 0;
   padding-left: 18px;
   color: var(--mu);
   font-size: 0.9375rem;
+}
+.track-detail__cols li + li {
+  margin-top: 6px;
 }
 /* ---------- Steps ---------- */
 .steps {
@@ -1296,7 +1334,7 @@ main:focus {
   margin-top: 16px;
 }
 </style>
-  <script type="module" src="/assets/js/site.js?v=mxz10hu2"></script>
+  <script type="module" src="/assets/js/site.js?v=mxz1iezv"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -1366,7 +1404,7 @@ main:focus {
     <div><!--CONTACT_FORM--></div>
   </div>
 </section>
-<script type="module" src="/assets/js/contact-form.js?v=mxz10hu2"></script>
+<script type="module" src="/assets/js/contact-form.js?v=mxz1iezv"></script>
 
 
   </main>
