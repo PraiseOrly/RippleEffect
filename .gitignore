@@ -1,7 +1,5 @@
 node_modules/
-dist/
-.astro/
-.vercel/
+_site/
 .env
 .env.*
 !.env.example
