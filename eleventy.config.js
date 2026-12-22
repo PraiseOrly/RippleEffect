@@ -1,4 +1,5 @@
 // @ts-check
+import './lib/load-env.js';
 import { readFileSync } from 'node:fs';
 import { renderContactForm } from './lib/contact-form-html.js';
 

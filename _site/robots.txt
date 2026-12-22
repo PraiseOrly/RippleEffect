@@ -1,3 +1,5 @@
-# Preview or drafts build: keep this site out of search engines.
 User-agent: *
-Disallow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: http://localhost:8090/sitemap.xml

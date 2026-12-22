@@ -11,6 +11,7 @@
  *
  * Drafts build (SHOW_DRAFTS=true) fails if any unapproved entry is missing, or shown without its badge.
  */
+import '../lib/load-env.js';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadContent } from '../lib/content-store.js';

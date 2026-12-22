@@ -8,6 +8,7 @@
  *
  * Run with `npm start` after `npm run build`. Configure with environment variables (see .env.example).
  */
+import '../lib/load-env.js';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -18,9 +19,6 @@ import { startAuth, finishAuth } from './cms-auth.js';
 import { renderContactForm } from '../lib/contact-form-html.js';
 import { OUTCOME_MESSAGES } from '../src/assets/js/contact-rules.js';
 
-// Load .env for local use (hosts set real environment variables instead).
-const envFile = path.resolve(import.meta.dirname, '..', '.env');
-if (existsSync(envFile) && process.env.NO_DOTENV !== 'true') process.loadEnvFile(envFile);
 
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(import.meta.dirname, '..', '_site'));
 const PORT = Number(process.env.PORT || 8080);
