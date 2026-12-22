@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import AlumniCards from '../components/AlumniCards.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+import Icon from '../components/Icon.astro';
+import GetInvolvedBand from '../components/GetInvolvedBand.astro';
+import { getPage, getVisible, allDrafts } from '../lib/content';
+
+const page = await getPage('alumni');
+const [alumni, features] = await Promise.all([getVisible('alumni'), getVisible('alumniFeatures')]);
+const s = page.sections;
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} intro={page.intro} />
+
+  {
+    alumni.length > 0 && s.profiles && (
+      <Section id="profiles" heading={s.profiles.heading} intro={s.profiles.intro} draft={allDrafts(alumni)}>
+        <AlumniCards alumni={alumni} />
+      </Section>
+    )
+  }
+
+  {
+    features.length > 0 && s.features && (
+      <Section id="community" alt heading={s.features.heading} intro={s.features.intro} draft={allDrafts(features)}>
+        <ul class="grid features" role="list">
+          {features.map((f) => (
+            <li
+              class:list={['card', 'feature', { 'is-draft': f.draft }]}
+              data-entry={f.marker}
+              data-draft={f.draft ? '' : undefined}
+            >
+              {f.draft && <DraftBadge />}
+              <Icon name="ring" class="ring-dot" />
+              <h3>{f.data.title}</h3>
+              <p>
+                <span class:list={['status', { 'status--active': f.data.status === 'active' }]}>
+                  {f.data.status === 'active' ? 'Active' : 'Planned'}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <GetInvolvedBand />
+</BaseLayout>
+
+<style>
+  .feature p {
+    margin-top: 12px;
+  }
+</style>
