@@ -305,7 +305,10 @@ h3 {
   padding: clamp(56px, 8vw, 96px) 0;
   position: relative;
 }
-.section--alt {
+/* Content sections alternate backgrounds automatically, so hiding an unapproved section never
+   leaves two shaded sections side by side. (The hero is the first <section> in <main>.) */
+.section--alt,
+main > section.section:nth-of-type(odd) {
   background: var(--bg2);
 }
 .section__head {

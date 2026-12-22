@@ -338,7 +338,10 @@ h3 {
   padding: clamp(56px, 8vw, 96px) 0;
   position: relative;
 }
-.section--alt {
+/* Content sections alternate backgrounds automatically, so hiding an unapproved section never
+   leaves two shaded sections side by side. (The hero is the first <section> in <main>.) */
+.section--alt,
+main > section.section:nth-of-type(odd) {
   background: var(--bg2);
 }
 .section__head {
@@ -1275,16 +1278,17 @@ main:focus {
   margin-top: 12px;
 }
 </style>
-  <script type="module" src="/assets/js/site.js?v=mxyxkkzf"></script>
+  <script type="module" src="/assets/js/site.js?v=mxyxmuzx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="preview-banner" role="note" data-draft>Preview build: content marked “Needs REA review” is hidden on the live site.</div>
   <header class="site-header">
   <div class="wrap header-bar">
     <a class="brand" href="/">
       <span class="logo " style="--logo-w:34px">
-  <img class="logo__light" src="/img/fRrbWMDcG4-34.webp" srcset="/img/fRrbWMDcG4-34.webp 1x, /img/fRrbWMDcG4-68.webp 2x" width="34" height="35" alt="" fetchpriority="high" decoding="async">
-  <img class="logo__dark" src="/img/B6nTdVtXT_-34.webp" srcset="/img/B6nTdVtXT_-34.webp 1x, /img/B6nTdVtXT_-68.webp 2x" width="34" height="35" alt=""  decoding="async">
+  <img class="logo__light" src="/img/fRrbWMDcG4-34.webp" srcset="/img/fRrbWMDcG4-34.webp 1x, /img/fRrbWMDcG4-68.webp 2x" width="34" height="35" alt="" decoding="async">
+  <img class="logo__dark" src="/img/B6nTdVtXT_-34.webp" srcset="/img/B6nTdVtXT_-34.webp 1x, /img/B6nTdVtXT_-68.webp 2x" width="34" height="35" alt="" decoding="async">
 </span>
       <span class="brand__name">Ripple Effect Africa</span>
     </a>
@@ -1359,6 +1363,11 @@ main:focus {
         <li><a href="/get-involved">Get Involved</a></li>
       </ul>
     </nav>
+    <div class="is-draft footer-draft" data-entry="settings/contact" data-draft>
+      <h2 class="footer-h">Contact</h2>
+      <p>Contact email, address and social links have not been supplied or approved yet.</p>
+      <span class="draft-badge" data-draft>Needs REA review</span>
+    </div>
   </div>
 
   <div class="wrap footer-base">

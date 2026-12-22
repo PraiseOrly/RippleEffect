@@ -48,14 +48,15 @@ data-entry="{{ e.marker }}"{% if e.draft %} data-draft{% endif %}
 {# The REA mark: both theme variants, CSS shows the right one. Never wider than 95 CSS px (source is 190×200). #}
 {% macro logo(set, alt="", eager=false, cls="") -%}
 <span class="logo {{ cls }}" style="--logo-w:{{ set.light.width }}px">
-  <img class="logo__light" src="{{ set.light.src }}" srcset="{{ set.light.srcset }}" width="{{ set.light.width }}" height="{{ set.light.height }}" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
-  <img class="logo__dark" src="{{ set.dark.src }}" srcset="{{ set.dark.srcset }}" width="{{ set.dark.width }}" height="{{ set.dark.height }}" alt="" {% if eager %}{% else %}loading="lazy"{% endif %} decoding="async">
+  <img class="logo__light" src="{{ set.light.src }}" srcset="{{ set.light.srcset }}" width="{{ set.light.width }}" height="{{ set.light.height }}" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+  <img class="logo__dark" src="{{ set.dark.src }}" srcset="{{ set.dark.srcset }}" width="{{ set.dark.width }}" height="{{ set.dark.height }}" alt=""{% if not eager %} loading="lazy"{% endif %} decoding="async">
 </span>
 {%- endmacro %}
 
 {# Page section with optional eyebrow/heading/intro. Callers skip it entirely when it has nothing to show. #}
+{# `alt` is kept for call compatibility; backgrounds alternate automatically in CSS. #}
 {% macro sectionOpen(id, heading="", eyebrow="", intro="", alt=false, draft=false) -%}
-<section id="{{ id }}" class="section{% if alt %} section--alt{% endif %}"{% if heading %} aria-labelledby="{{ id }}-title"{% endif %}>
+<section id="{{ id }}" class="section"{% if heading %} aria-labelledby="{{ id }}-title"{% endif %}>
   <div class="wrap">
     {%- if eyebrow or heading or intro %}
     <div class="section__head">

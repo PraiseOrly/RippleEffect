@@ -338,7 +338,10 @@ h3 {
   padding: clamp(56px, 8vw, 96px) 0;
   position: relative;
 }
-.section--alt {
+/* Content sections alternate backgrounds automatically, so hiding an unapproved section never
+   leaves two shaded sections side by side. (The hero is the first <section> in <main>.) */
+.section--alt,
+main > section.section:nth-of-type(odd) {
   background: var(--bg2);
 }
 .section__head {
@@ -1275,16 +1278,17 @@ main:focus {
   margin-top: 12px;
 }
 </style>
-  <script type="module" src="/assets/js/site.js?v=mxyxkkzf"></script>
+  <script type="module" src="/assets/js/site.js?v=mxyxmuzx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="preview-banner" role="note" data-draft>Preview build: content marked “Needs REA review” is hidden on the live site.</div>
   <header class="site-header">
   <div class="wrap header-bar">
     <a class="brand" href="/">
       <span class="logo " style="--logo-w:34px">
-  <img class="logo__light" src="/img/fRrbWMDcG4-34.webp" srcset="/img/fRrbWMDcG4-34.webp 1x, /img/fRrbWMDcG4-68.webp 2x" width="34" height="35" alt="" fetchpriority="high" decoding="async">
-  <img class="logo__dark" src="/img/B6nTdVtXT_-34.webp" srcset="/img/B6nTdVtXT_-34.webp 1x, /img/B6nTdVtXT_-68.webp 2x" width="34" height="35" alt=""  decoding="async">
+  <img class="logo__light" src="/img/fRrbWMDcG4-34.webp" srcset="/img/fRrbWMDcG4-34.webp 1x, /img/fRrbWMDcG4-68.webp 2x" width="34" height="35" alt="" decoding="async">
+  <img class="logo__dark" src="/img/B6nTdVtXT_-34.webp" srcset="/img/B6nTdVtXT_-34.webp 1x, /img/B6nTdVtXT_-68.webp 2x" width="34" height="35" alt="" decoding="async">
 </span>
       <span class="brand__name">Ripple Effect Africa</span>
     </a>
@@ -1333,6 +1337,46 @@ main:focus {
     <h1>A lifelong leadership network</h1><p class="lead">REA alumni are the long-term multiplier of our impact, mentoring the next cohort and extending their influence across Africa.</p>
   </div>
 </section>
+<section id="community" class="section" aria-labelledby="community-title">
+  <div class="wrap">
+    <div class="section__head"><h2 id="community-title">The alumni community <span class="draft-badge" data-draft>Needs REA review</span></h2>
+    </div>
+    <div class="section__body">
+  <ul class="grid features" role="list">
+    <li class="card feature is-draft" data-entry="alumniFeatures/continued-learning" data-draft><span class="draft-badge" data-draft>Needs REA review</span>
+      <svg class="ring-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+</svg>
+      <h3>Continued learning</h3>
+      <p><span class="status">Planned</span></p>
+    </li>
+    <li class="card feature is-draft" data-entry="alumniFeatures/alumni-led-projects" data-draft><span class="draft-badge" data-draft>Needs REA review</span>
+      <svg class="ring-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+</svg>
+      <h3>Alumni-led projects</h3>
+      <p><span class="status">Planned</span></p>
+    </li>
+    <li class="card feature is-draft" data-entry="alumniFeatures/mentorship" data-draft><span class="draft-badge" data-draft>Needs REA review</span>
+      <svg class="ring-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+</svg>
+      <h3>Mentorship</h3>
+      <p><span class="status">Planned</span></p>
+    </li>
+    <li class="card feature is-draft" data-entry="alumniFeatures/communities-of-practice" data-draft><span class="draft-badge" data-draft>Needs REA review</span>
+      <svg class="ring-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+</svg>
+      <h3>Communities of practice</h3>
+      <p><span class="status">Planned</span></p>
+    </li>
+    <li class="card feature is-draft" data-entry="alumniFeatures/annual-leadership-gathering" data-draft><span class="draft-badge" data-draft>Needs REA review</span>
+      <svg class="ring-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="6.5" opacity=".7"></circle><circle cx="12" cy="12" r="10" opacity=".4"></circle>
+</svg>
+      <h3>Annual leadership gathering</h3>
+      <p><span class="status">Planned</span></p>
+    </li>
+  </ul>
+</div>
+  </div>
+</section>
 
 <section class="band" aria-labelledby="band-title">
   <svg class="ripple band__rings" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
@@ -1378,6 +1422,11 @@ main:focus {
         <li><a href="/get-involved">Get Involved</a></li>
       </ul>
     </nav>
+    <div class="is-draft footer-draft" data-entry="settings/contact" data-draft>
+      <h2 class="footer-h">Contact</h2>
+      <p>Contact email, address and social links have not been supplied or approved yet.</p>
+      <span class="draft-badge" data-draft>Needs REA review</span>
+    </div>
   </div>
 
   <div class="wrap footer-base">
