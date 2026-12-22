@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('rea-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <title>Get Involved | Ripple Effect Africa</title>
+  <meta name="description" content="Be part of the ripple. Apply to a program, partner with us, or support the next generation of African leaders.">
+  <link rel="canonical" href="http://localhost:8080/get-involved">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#05070a">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ripple Effect Africa">
+  <meta property="og:title" content="Get Involved | Ripple Effect Africa">
+  <meta property="og:description" content="Be part of the ripple. Apply to a program, partner with us, or support the next generation of African leaders.">
+  <meta property="og:url" content="http://localhost:8080/get-involved">
+  <meta property="og:image" content="http://localhost:8080/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ripple Effect Africa: Developing the leaders shaping Africa&#39;s future.">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get Involved | Ripple Effect Africa">
+  <meta name="twitter:description" content="Be part of the ripple. Apply to a program, partner with us, or support the next generation of African leaders.">
+  <meta name="twitter:image" content="http://localhost:8080/og-default.png">
+  <style>/* ==========================================================================
+   Ripple Effect Africa — design tokens and base styles
+   Colours carried over from the draft. Gradient stops used behind text were
+   adjusted so text on them reaches at least 4.5:1 in both themes:
+   light #007a3d→#007a6a→#1a5fd0→#5b34d9 with white text (min 5.26:1),
+   dark  #03ef62→#00d6aa→#2896ff→#9470ff with #03110a text (min 5.53:1).
+   ========================================================================== */
+
+/* Inter (variable), self-hosted. Files are copied from @fontsource-variable/inter at build time. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/assets/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f1f5f9;
+  --card: #ffffff;
+  --line: #d5dcea;
+  --line-strong: #7a8599; /* form borders: 3.7:1 on white */
+  --tx: #0b1220;
+  --mu: #475467;
+  --g1: #007a3d;
+  --g2: #007a6a;
+  --g3: #1a5fd0;
+  --g4: #5b34d9;
+  --grad: linear-gradient(90deg, #007a3d, #007a6a, #1a5fd0, #5b34d9);
+  /* Decorative only (rings, glows) — never behind text. */
+  --grad-vivid: linear-gradient(90deg, #00a854, #00a08c, #1e6ee6, #643ce6);
+  --btx: #ffffff;
+  --hd: rgba(255, 255, 255, 0.88);
+  --glow: radial-gradient(60% 50% at 85% 10%, #dfe3fb, transparent),
+    radial-gradient(50% 40% at 10% 100%, #d3f3e1, transparent);
+  --focus: #1a5fd0;
+  --err: #b42318;
+  --ok: #007a3d;
+  --badge-bg: #fff4d6;
+  --badge-tx: #7a4b00;
+  --badge-line: #e0a800;
+  --tile: #ffffff;
+  --logo-dark: none;
+  --logo-light: block;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --radius: 18px;
+  --wrap: 1120px;
+  --header-h: 68px;
+  color-scheme: light;
+}
+
+/* Dark tokens: applied when the visitor chose dark, or when they have not chosen and the system is dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #05070a;
+    --bg2: #0a1018;
+    --card: #0d1426;
+    --line: #26325a;
+    --line-strong: #7484ad;
+    --tx: #ffffff;
+    --mu: #b8c2cc;
+    --g1: #03ef62;
+    --g2: #00d6aa;
+    --g3: #2896ff;
+    --g4: #9d80ff;
+    --grad: linear-gradient(90deg, #03ef62, #00d6aa, #2896ff, #9470ff);
+    --grad-vivid: linear-gradient(90deg, #03ef62, #00d6aa, #2896ff, #7a4cff);
+    --btx: #03110a;
+    --hd: rgba(5, 7, 10, 0.85);
+    --glow: radial-gradient(60% 50% at 85% 10%, #1d2370, transparent),
+      radial-gradient(50% 40% at 10% 100%, #06301a, transparent);
+    --focus: #7cc4ff;
+    --err: #ff8a80;
+    --ok: #03ef62;
+    --badge-bg: #2e2200;
+    --badge-tx: #ffd57a;
+    --badge-line: #8a6a00;
+    --logo-dark: block;
+    --logo-light: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #05070a;
+  --bg2: #0a1018;
+  --card: #0d1426;
+  --line: #26325a;
+  --line-strong: #7484ad;
+  --tx: #ffffff;
+  --mu: #b8c2cc;
+  --g1: #03ef62;
+  --g2: #00d6aa;
+  --g3: #2896ff;
+  --g4: #9d80ff;
+  --grad: linear-gradient(90deg, #03ef62, #00d6aa, #2896ff, #9470ff);
+  --grad-vivid: linear-gradient(90deg, #03ef62, #00d6aa, #2896ff, #7a4cff);
+  --btx: #03110a;
+  --hd: rgba(5, 7, 10, 0.85);
+  --glow: radial-gradient(60% 50% at 85% 10%, #1d2370, transparent),
+    radial-gradient(50% 40% at 10% 100%, #06301a, transparent);
+  --focus: #7cc4ff;
+  --err: #ff8a80;
+  --ok: #03ef62;
+  --badge-bg: #2e2200;
+  --badge-tx: #ffd57a;
+  --badge-line: #8a6a00;
+  --logo-dark: block;
+  --logo-light: none;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 400 1rem/1.6 var(--font);
+  overflow-x: clip;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 2.625rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  background: var(--card);
+  color: var(--tx);
+  padding: 10px 16px;
+  border-radius: 99px;
+  border: 2px solid var(--focus);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 24px);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--grad);
+  color: var(--btx);
+  font: 600 0.9375rem/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover {
+  filter: brightness(1.06) saturate(1.05);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--tx);
+  border: 1.5px solid var(--line-strong);
+}
+.btn--outline:hover {
+  border-color: var(--tx);
+  filter: none;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--tx);
+  text-decoration: underline;
+  text-decoration-color: var(--g3);
+  text-decoration-thickness: 2px;
+}
+.text-link:hover {
+  text-decoration-color: var(--tx);
+}
+.text-link::after {
+  content: '→';
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ---------- Type helpers ---------- */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin: 0 0 10px;
+}
+.gt {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (forced-colors: active) {
+  .gt {
+    color: CanvasText;
+    background: none;
+  }
+}
+.lead {
+  color: var(--mu);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  max-width: 64ch;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  position: relative;
+}
+.section--alt {
+  background: var(--bg2);
+}
+.section__head {
+  max-width: 760px;
+}
+.section__head h2 {
+  margin-bottom: 14px;
+}
+.section__head .lead {
+  margin-top: 4px;
+}
+.section__body {
+  margin-top: 34px;
+}
+.section__foot {
+  margin-top: 28px;
+}
+.subsection + .subsection {
+  margin-top: clamp(48px, 7vw, 72px);
+}
+
+/* ---------- Cards and grids ---------- */
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+}
+.card > p,
+.card__text {
+  color: var(--mu);
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+.card h3 + p {
+  margin-top: 8px;
+}
+
+.icon-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--grad);
+  color: var(--btx);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+.icon-tile svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Small concentric-ring bullet: the ripple motif at its quietest. */
+.ring-dot {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 14px;
+  color: var(--g2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+  background: var(--card);
+}
+
+/* ---------- Draft (preview-only) ---------- */
+.draft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--badge-bg);
+  color: var(--badge-tx);
+  border: 1px solid var(--badge-line);
+  white-space: nowrap;
+}
+.draft-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.is-draft {
+  outline: 2px dashed var(--badge-line);
+  outline-offset: 3px;
+}
+.card.is-draft .draft-badge,
+.chip.is-draft .draft-badge {
+  margin-left: auto;
+}
+.card .draft-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.preview-banner {
+  background: var(--badge-bg);
+  color: var(--badge-tx);
+  border-bottom: 1px solid var(--badge-line);
+  font-size: 0.875rem;
+  padding: 8px 0;
+  text-align: center;
+}
+
+/* ---------- Status pills (alumni features, application status) ---------- */
+.status {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  color: var(--mu);
+}
+.status--active {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- Ripple ---------- */
+.ripple {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ripple__pulse {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ripple__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple-out 7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+}
+@keyframes ripple-out {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3.05);
+    opacity: 0;
+  }
+}
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-block;
+  width: var(--logo-w);
+  flex: none;
+}
+.logo img {
+  width: 100%;
+  height: auto;
+}
+.logo__light {
+  display: var(--logo-light);
+}
+.logo__dark {
+  display: var(--logo-dark);
+}
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--hd);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--header-h);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+}
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+/* Show the icon for the theme you would switch TO. */
+.theme-btn__sun {
+  display: var(--logo-dark);
+}
+.theme-btn__moon {
+  display: var(--logo-light);
+}
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-link {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.9375rem;
+  color: var(--mu);
+  text-decoration: none;
+  border-radius: 99px;
+}
+.nav-link:hover {
+  color: var(--tx);
+}
+.nav-link[aria-current='page'] {
+  color: var(--tx);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--g3);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.site-nav .btn {
+  margin-left: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+}
+.site-nav .btn[aria-current='page'] {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--g3);
+}
+.menu-btn {
+  display: none;
+}
+.menu-btn__close {
+  display: none;
+}
+.menu-btn[aria-expanded='true'] .menu-btn__close {
+  display: block;
+}
+.menu-btn[aria-expanded='true'] .menu-btn__open {
+  display: none;
+}
+
+@media (max-width: 899.98px) {
+  /* Without JavaScript the menu stays visible as a plain list under the bar. */
+  .header-bar {
+    flex-wrap: wrap;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    padding: 0 0 16px;
+  }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 12px 8px;
+    font-size: 1.0625rem;
+    border-radius: 10px;
+  }
+  .nav-link[aria-current='page'] {
+    text-underline-offset: 6px;
+  }
+  .site-nav .btn {
+    margin: 10px 0 0;
+    justify-content: center;
+  }
+  html.js .menu-btn {
+    display: grid;
+  }
+  html.js .site-nav[data-open='false'],
+  html.js .site-nav:not([data-open]) {
+    display: none;
+  }
+  .theme-btn {
+    order: 2;
+  }
+  .menu-btn {
+    order: 2;
+  }
+}
+@media (max-width: 379.98px) {
+  .brand__name {
+    max-width: 8.5em;
+  }
+}
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--mu);
+  font-size: 0.9375rem;
+  padding: 48px 0 28px;
+}
+.footer-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tx);
+  font-weight: 800;
+  text-decoration: none;
+}
+.footer-brand p {
+  margin-top: 12px;
+  max-width: 30ch;
+}
+.footer-h {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tx);
+  margin-bottom: 12px;
+}
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.footer-list a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: none;
+}
+.footer-list a:hover {
+  color: var(--tx);
+  text-decoration: underline;
+}
+.footer-icon-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.footer-icon-link svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.footer-draft {
+  padding: 12px;
+  border-radius: 12px;
+}
+.footer-draft p {
+  margin-bottom: 10px;
+}
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+/* ---------- PageHero ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--glow);
+  padding: clamp(56px, 9vw, 104px) 0 clamp(48px, 7vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero__inner {
+  position: relative;
+}
+.page-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.75rem);
+}
+.page-hero .lead {
+  margin-top: 18px;
+}
+.page-hero__actions {
+  margin-top: 28px;
+}
+.page-hero__rings {
+  position: absolute;
+  width: min(560px, 90vw);
+  right: max(-180px, -14vw);
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .page-hero__rings {
+    width: 360px;
+    right: -170px;
+    top: 30%;
+    opacity: 0.35;
+  }
+}
+/* ---------- ProgramApply ---------- */
+.apply {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.apply__status {
+  color: var(--mu);
+  font-size: 0.9375rem;
+}
+/* ---------- TrackCards ---------- */
+.track {
+  display: flex;
+  flex-direction: column;
+}
+.track .apply {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.track > p {
+  margin-bottom: 18px;
+}
+.track__elig {
+  margin-bottom: 4px;
+}
+.track__elig :is(h3, h4) {
+  font-size: 0.9375rem;
+}
+.track__elig ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--mu);
+  font-size: 0.9375rem;
+}
+/* ---------- Steps ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.steps__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 3px solid var(--g1);
+}
+.steps__item:nth-child(5n + 2) {
+  border-color: var(--g2);
+}
+.steps__item:nth-child(5n + 3) {
+  border-color: var(--g3);
+}
+.steps__item:nth-child(5n + 4) {
+  border-color: var(--g4);
+}
+.steps__item:nth-child(5n + 5) {
+  border-image: var(--grad) 1;
+}
+.steps__num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--btx);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+.steps__title {
+  font-size: 1.125rem;
+}
+.steps__item p {
+  color: var(--mu);
+  font-size: 0.9375rem;
+  margin: 4px 0 8px;
+}
+
+/* Flow: cards joined by arrows; horizontal on wide screens, vertical on narrow. */
+.steps--flow {
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+.steps--flow .steps__item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 20px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+}
+.steps--flow .steps__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 36px;
+  bottom: -26px;
+  width: 2px;
+  height: 24px;
+  background: var(--grad);
+}
+.steps--flow .steps__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 32px;
+  bottom: -28px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--g3);
+  border-bottom: 0;
+}
+.steps--flow .steps__num {
+  flex: none;
+}
+@media (min-width: 960px) {
+  .steps--flow {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px;
+  }
+  .steps--flow .steps__item {
+    flex-direction: column;
+  }
+  .steps--flow .steps__item:not(:last-child)::after {
+    left: auto;
+    right: -26px;
+    bottom: auto;
+    top: 36px;
+    width: 24px;
+    height: 2px;
+  }
+  .steps--flow .steps__item:not(:last-child)::before {
+    left: auto;
+    right: -28px;
+    bottom: auto;
+    top: 32px;
+    border: 5px solid transparent;
+    border-left: 7px solid var(--g3);
+    border-right: 0;
+  }
+}
+/* ---------- PartnerLogos ---------- */
+.logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+.logos__item {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  justify-items: start;
+}
+.logos__tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 104px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+.logos__img {
+  max-width: 100%;
+  max-height: 64px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.logos__desc {
+  color: var(--mu);
+  font-size: 0.875rem;
+}
+/* ---------- AlumniCards ---------- */
+.alum__ring {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--grad);
+  margin-bottom: 16px;
+}
+.alum__photo,
+.alum__initials {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+.alum__initials {
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--tx);
+}
+.alum__meta {
+  color: var(--mu);
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+.alum__role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.alum__quote {
+  margin: 14px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--g2);
+  color: var(--tx);
+  font-size: 0.9375rem;
+}
+/* ---------- MetricCards ---------- */
+.metric__value {
+  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+.metric__missing {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mu);
+  letter-spacing: 0;
+}
+.metric__label {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+}
+.metric__def {
+  color: var(--mu);
+  font-size: 0.875rem;
+  margin-top: 6px;
+}
+.metric__asof {
+  color: var(--mu);
+  font-size: 0.8125rem;
+  margin-top: 10px;
+}
+/* ---------- ApplyButton ---------- */
+.apply-note {
+  color: var(--mu);
+  font-size: 0.9375rem;
+  margin-bottom: 4px;
+  flex-basis: 100%;
+}
+/* ---------- GetInvolvedBand ---------- */
+.band {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: var(--glow), var(--bg2);
+  padding: clamp(64px, 9vw, 104px) 0;
+}
+.band__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.band h2 {
+  margin-bottom: 14px;
+}
+.band .lead {
+  margin: 0 auto;
+}
+.band__actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+.band__rings {
+  position: absolute;
+  width: 760px;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0.22;
+  pointer-events: none;
+}
+/* ---------- ContactForm ---------- */
+.contact {
+  max-width: 680px;
+}
+.form {
+  display: grid;
+  gap: 22px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-weight: 600;
+}
+.optional,
+.form-hint {
+  color: var(--mu);
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--tx);
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+.field :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+.field :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--err);
+  border-width: 2px;
+}
+.field-error {
+  color: var(--err);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.field-error:empty {
+  display: none;
+}
+.form-message {
+  display: none;
+  border: 2px solid var(--err);
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: var(--card);
+}
+.form-message--show {
+  display: block;
+}
+.form-message p {
+  font-weight: 700;
+}
+.form-message ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.form-message a {
+  color: var(--err);
+  font-weight: 600;
+}
+.form-success {
+  border: 2px solid var(--ok);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--card);
+}
+.form-success p {
+  color: var(--mu);
+  margin-top: 6px;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+/* ---------- index ---------- */
+.hero {
+  background: var(--glow);
+  padding: clamp(48px, 8vw, 96px) 0 clamp(48px, 7vw, 88px);
+  overflow: hidden;
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero h1 {
+  max-width: 14ch;
+}
+.hero .lead {
+  margin-top: 20px;
+}
+.hero__actions {
+  margin-top: 30px;
+}
+.hero__art {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.hero__art .ripple {
+  position: absolute;
+  inset: 0;
+}
+.hero__art .hero__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.foot-row {
+  align-items: center;
+  gap: 20px;
+}
+@media (max-width: 860px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .hero__art {
+    max-width: 280px;
+  }
+}
+@media (max-width: 480px) {
+  .hero__art {
+    max-width: 220px;
+  }
+}
+/* ---------- about ---------- */
+.statement h3 {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.statement p {
+  color: var(--tx);
+  font-size: 1.0625rem;
+  margin-top: 10px;
+}
+/* ---------- alumni ---------- */
+.feature p {
+  margin-top: 12px;
+}
+</style>
+  <script type="module" src="/assets/js/site.js?v=mxyxkkzf"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <span class="logo " style="--logo-w:34px">
+  <img class="logo__light" src="/img/fRrbWMDcG4-34.webp" srcset="/img/fRrbWMDcG4-34.webp 1x, /img/fRrbWMDcG4-68.webp 2x" width="34" height="35" alt="" fetchpriority="high" decoding="async">
+  <img class="logo__dark" src="/img/B6nTdVtXT_-34.webp" srcset="/img/B6nTdVtXT_-34.webp 1x, /img/B6nTdVtXT_-68.webp 2x" width="34" height="35" alt=""  decoding="async">
+</span>
+      <span class="brand__name">Ripple Effect Africa</span>
+    </a>
+
+    <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <svg class="menu-btn__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path>
+</svg><svg class="menu-btn__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path>
+</svg>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/about" class="nav-link">About</a></li>
+        <li><a href="/programs" class="nav-link">Our Programs</a></li>
+        <li><a href="/partners" class="nav-link">Our Partners</a></li>
+        <li><a href="/alumni" class="nav-link">Alumni</a></li>
+        <li><a href="/impact" class="nav-link">Our Impact</a></li>
+        <li><a href="/get-involved" class="btn" aria-current="page">Get Involved</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Switch colour theme">
+      <svg class="theme-btn__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+</svg><svg class="theme-btn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+</svg>
+    </button>
+  </div>
+</header>
+
+  <main id="main" tabindex="-1">
+<section class="page-hero">
+  <svg class="ripple page-hero__rings" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="rg-page-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g1)"></stop><stop offset="0.5" stop-color="var(--g3)"></stop><stop offset="1" stop-color="var(--g4)"></stop></linearGradient></defs>
+  <g stroke="url(#rg-page-hero)" stroke-width="1.5">
+    <circle cx="200" cy="200" r="40" opacity="0.9"></circle>
+    <circle cx="200" cy="200" r="71" opacity="0.8"></circle>
+    <circle cx="200" cy="200" r="102" opacity="0.7"></circle>
+    <circle cx="200" cy="200" r="134" opacity="0.6"></circle>
+    <circle cx="200" cy="200" r="165" opacity="0.5"></circle>
+    <circle cx="200" cy="200" r="196" opacity="0.4"></circle>
+  </g>
+</svg>
+  <div class="wrap page-hero__inner"><p class="eyebrow">Get Involved</p>
+    <h1>Be part of the ripple</h1><p class="lead">Apply to a program, partner with us, or support the next generation of African leaders.</p><div class="btn-row page-hero__actions">
+  <p class="apply-note">Applications are not currently open.</p>
+<a class="btn" href="/get-involved?type=program#contact">Register your interest</a><a class="btn btn--outline" href="/get-involved?type=partnership#contact">Partner with us</a><a class="btn btn--outline" href="#contact">Contact us</a>
+</div>
+  </div>
+</section>
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="wrap contact-layout">
+    <div class="section__head">
+      <h2 id="contact-title">Contact us</h2>
+    </div>
+    <div><div class="contact" data-contact>
+  <div class="form-success" data-success tabindex="-1" hidden>
+    <h3>Thank you, your message has been sent.</h3>
+    <p>We have received your message and will reply to the email address you gave.</p>
+  </div>
+  <form id="contact-form" class="form" action="/get-involved/send" method="post" data-contact-form>
+    <div class="form-message" data-message tabindex="-1">
+      <p data-message-text></p>
+      <ul data-error-list hidden></ul>
+    </div>
+    <p class="sr-only" aria-live="polite" data-live></p>
+    <p class="form-hint">All fields are required except Organization.</p>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <p class="field-error" id="name-error" data-error-for="name"></p>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" value="" aria-describedby="name-error">
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <p class="field-error" id="email-error" data-error-for="email"></p>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254" value="" aria-describedby="email-error">
+    </div>
+
+    <div class="field">
+      <label for="organization">Organization <span class="optional">(optional)</span></label>
+      <p class="field-error" id="organization-error" data-error-for="organization"></p>
+      <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="160" value="" aria-describedby="organization-error">
+    </div>
+
+    <div class="field">
+      <label for="inquiryType">Inquiry type</label>
+      <p class="field-error" id="inquiryType-error" data-error-for="inquiryType"></p>
+      <select id="inquiryType" name="inquiryType" required aria-describedby="inquiryType-error"><option value="" selected>Choose an option</option><option value="program">Program application</option><option value="partnership">Partnership</option><option value="mentorship">Mentorship</option><option value="general">General inquiry</option></select>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <p class="form-hint" id="message-hint">At least 10 characters.</p>
+      <p class="field-error" id="message-error" data-error-for="message"></p>
+      <textarea id="message" name="message" rows="6" required minlength="10" maxlength="5000" aria-describedby="message-hint message-error"></textarea>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="startedAt" value="" data-started-at>
+    
+    <div><button class="btn" type="submit" data-submit>Send message</button></div>
+  </form>
+</div></div>
+  </div>
+</section>
+<script type="module" src="/assets/js/contact-form.js?v=mxyxkkzf"></script>
+
+
+  </main>
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/"><span class="logo " style="--logo-w:40px">
+  <img class="logo__light" src="/img/fRrbWMDcG4-40.webp" srcset="/img/fRrbWMDcG4-40.webp 1x, /img/fRrbWMDcG4-80.webp 2x" width="40" height="42" alt="" loading="lazy" decoding="async">
+  <img class="logo__dark" src="/img/B6nTdVtXT_-40.webp" srcset="/img/B6nTdVtXT_-40.webp 1x, /img/B6nTdVtXT_-80.webp 2x" width="40" height="42" alt="" loading="lazy" decoding="async">
+</span><span>Ripple Effect Africa</span></a>
+      <p>Developing the leaders shaping Africa&#39;s future.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="footer-h">Explore</h2>
+      <ul class="footer-list">
+        <li><a href="/about">About</a></li>
+        <li><a href="/programs">Our Programs</a></li>
+        <li><a href="/partners">Our Partners</a></li>
+        <li><a href="/alumni">Alumni</a></li>
+        <li><a href="/impact">Our Impact</a></li>
+        <li><a href="/get-involved">Get Involved</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap footer-base">
+    <p>© 2026 Ripple Effect Africa.</p>
+  </div>
+</footer>
+
+</body>
+</html>

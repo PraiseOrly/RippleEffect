@@ -1,0 +1,3 @@
+# Preview or drafts build: keep this site out of search engines.
+User-agent: *
+Disallow: /

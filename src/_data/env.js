@@ -13,6 +13,9 @@ export default {
    */
   indexable: siteUrlSet && !showDrafts && process.env.NOINDEX !== 'true',
   year: new Date().getFullYear(),
+  /** GitHub repository the CMS saves to ("owner/name") and its branch. */
+  cmsRepo: process.env.CMS_GITHUB_REPO || 'set-CMS_GITHUB_REPO/in-environment',
+  cmsBranch: process.env.CMS_GITHUB_BRANCH || 'main',
   /** Changes every build; appended to asset URLs so browsers can cache them for a long time. */
   version: Date.now().toString(36),
 };

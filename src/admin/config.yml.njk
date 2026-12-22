@@ -1,0 +1,409 @@
+---
+permalink: /admin/config.yml
+eleventyExcludeFromCollections: true
+---
+# Decap CMS configuration: the editing screen at /admin.
+# Field names must match lib/schemas.js; the build rejects content that does not.
+backend:
+  name: github
+  repo: "{{ env.cmsRepo }}"
+  branch: "{{ env.cmsBranch }}"
+  base_url: "{{ env.siteUrl }}"
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Content: add {{ '{{collection}}' }} “{{ '{{slug}}' }}”"
+    update: "Content: update {{ '{{collection}}' }} “{{ '{{slug}}' }}”"
+    delete: "Content: delete {{ '{{collection}}' }} “{{ '{{slug}}' }}”"
+    uploadMedia: "Content: upload {{ '{{path}}' }}"
+    deleteMedia: "Content: delete {{ '{{path}}' }}"
+
+# On this computer (npm run dev), edits are saved straight to the files, no sign-in needed.
+local_backend:
+  url: http://localhost:8081/api/v1
+
+site_url: "{{ env.siteUrl }}"
+display_url: "{{ env.siteUrl }}"
+media_folder: content/media
+public_folder: /media
+locale: en
+
+collections:
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: "Page text"
+    description: "Headings, introductions and buttons on each page. All of this text is shown on the live site."
+    editor: { preview: false }
+    files:
+      - name: home
+        label: "Home"
+        file: content/pages/home.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text, hint: "One or two sentences, under 200 characters." }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Words to highlight", name: headingHighlight, widget: string, required: false, hint: "Must be the last words of the main heading." }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Buttons"
+            name: ctas
+            widget: list
+            required: false
+            fields:
+              - { label: "Button text", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+      - name: about
+        label: "About"
+        file: content/pages/about.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Vision, mission and purpose", name: statements, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+              - { label: "Core values", name: values, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: programs
+        label: "Our Programs"
+        file: content/pages/programs.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Leadership journey", name: journey, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+              - { label: "What we offer", name: offerings, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: partners
+        label: "Our Partners"
+        file: content/pages/partners.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Buttons"
+            name: ctas
+            widget: list
+            required: false
+            fields:
+              - { label: "Button text", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Partner types", name: types, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+              - { label: "Partner logos", name: logos, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: alumni
+        label: "Alumni"
+        file: content/pages/alumni.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Alumni profiles", name: profiles, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+              - { label: "Community features", name: features, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: impact
+        label: "Our Impact"
+        file: content/pages/impact.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Impact figures", name: metrics, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+              - { label: "Theory of Change", name: theoryOfChange, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: get-involved
+        label: "Get Involved"
+        file: content/pages/get-involved.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+          - label: "Buttons"
+            name: ctas
+            widget: list
+            required: false
+            hint: "The “Apply to a program” button is added automatically and follows the programs' application settings."
+            fields:
+              - { label: "Button text", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+          - label: "Section headings"
+            name: sections
+            widget: object
+            fields:
+              - { label: "Contact form", name: form, widget: object, fields: [{ label: Heading, name: heading, widget: string }] }
+      - name: not-found
+        label: "Page not found (404)"
+        file: content/pages/not-found.yaml
+        format: yaml
+        fields:
+          - { label: "Browser tab title", name: seoTitle, widget: string }
+          - { label: "Search engine description", name: seoDescription, widget: text }
+          - { label: "Small label above heading", name: eyebrow, widget: string, required: false }
+          - { label: "Main heading", name: heading, widget: string }
+          - { label: "Introduction", name: intro, widget: text, required: false }
+
+  # ---------------------------------------------------------------- Settings
+  - name: settings
+    label: "Site settings and contact details"
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Site settings"
+        file: content/settings/site.yaml
+        format: yaml
+        fields:
+          - { label: "Organization name", name: siteName, widget: string }
+          - { label: "Short name", name: shortName, widget: string }
+          - { label: "Tagline (footer)", name: tagline, widget: string }
+          - label: "Contact email"
+            name: contactEmail
+            widget: object
+            fields:
+              - { label: "Email address", name: value, widget: string, required: false }
+              - &approved
+                label: "Approved by REA for the live site"
+                name: approved
+                widget: boolean
+                default: false
+                hint: "Leave off until REA has approved this exact wording. Unapproved items never appear on the live site."
+          - label: "Postal address"
+            name: address
+            widget: object
+            fields:
+              - { label: "Address", name: value, widget: text, required: false }
+              - *approved
+          - label: "Privacy policy link"
+            name: privacyPolicyUrl
+            widget: object
+            hint: "Needed before the contact form goes live. Link to REA's approved privacy policy."
+            fields:
+              - { label: "Link (https://…)", name: value, widget: string, required: false }
+              - *approved
+          - label: "Social media links"
+            name: socials
+            widget: list
+            required: false
+            fields:
+              - { label: "Platform", name: platform, widget: select, options: [LinkedIn, X, Instagram, Facebook, YouTube, TikTok, Other] }
+              - { label: "Link text (optional)", name: label, widget: string, required: false }
+              - { label: "Link (https://…)", name: url, widget: string }
+              - *approved
+
+  # ---------------------------------------------------------------- Programs
+  - name: programs
+    label: "Programs (leadership tracks)"
+    folder: content/programs
+    extension: yaml
+    format: yaml
+    create: false
+    delete: false
+    identifier_field: title
+    summary: "{{ '{{title}}' }} — applications {{ '{{applicationStatus}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Summary", name: summary, widget: text }
+      - { label: "Icon", name: icon, widget: select, options: [{ label: Technology, value: technology }, { label: Business, value: business }, { label: "Public leadership", value: public }] }
+      - &order
+        label: "Display order"
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+        hint: "Lower numbers appear first."
+      - *approved
+      - { label: "Eligibility criteria", name: eligibility, widget: list, required: false, field: { label: Criterion, name: criterion, widget: string }, hint: "Optional. One criterion per line item." }
+      - { label: "Applications", name: applicationStatus, widget: select, default: closed, options: [{ label: "Closed", value: closed }, { label: "Open", value: open }], hint: "When open AND an application link is set, the site shows “Apply to a program”. Otherwise it shows “Register your interest”." }
+      - { label: "Application link (https://…)", name: applicationUrl, widget: string, required: false }
+
+  # ---------------------------------------------------------------- Partners
+  - name: partners
+    label: "Partners (logos)"
+    folder: content/partners
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    slug: "{{ '{{slug}}' }}"
+    summary: "{{ '{{name}}' }}"
+    sortable_fields: [order, name]
+    editor: { preview: false }
+    fields:
+      - { label: "Partner name", name: name, widget: string, hint: "Also used as the logo's text alternative." }
+      - { label: "Logo", name: logo, widget: image, choose_url: false, hint: "PNG, SVG or JPG on a transparent or white background, at least 400 px wide." }
+      - { label: "Short description", name: description, widget: text, required: false }
+      - { label: "Website (https://…)", name: website, widget: string, required: false }
+      - *order
+      - *approved
+
+  # ---------------------------------------------------------------- Alumni
+  - name: alumni
+    label: "Alumni profiles"
+    folder: content/alumni
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    slug: "{{ '{{slug}}' }}"
+    summary: "{{ '{{name}}' }} — {{ '{{cohort}}' }}"
+    sortable_fields: [order, name]
+    editor: { preview: false }
+    fields:
+      - { label: "Name", name: name, widget: string }
+      - { label: "Photo", name: photo, widget: image, required: false, choose_url: false, hint: "Square photo, at least 200 × 200 px. Only with the person's permission." }
+      - { label: "Photo description", name: photoAlt, widget: string, required: false, hint: "Describes the photo for people who cannot see it. Defaults to “Portrait of <name>”." }
+      - { label: "Cohort", name: cohort, widget: string, hint: "For example “Cohort 2026”." }
+      - { label: "Leadership track", name: track, widget: relation, collection: programs, value_field: "{{ '{{slug}}' }}", search_fields: [title], display_fields: [title] }
+      - { label: "Testimonial", name: testimonial, widget: text, hint: "A short quote, up to 600 characters." }
+      - { label: "Current role or achievement", name: currentRole, widget: string, required: false }
+      - *order
+      - { label: "The person has given written consent to publish this profile", name: consentConfirmed, widget: boolean, default: false, hint: "Profiles appear on the live site only when consent is confirmed AND the profile is approved." }
+      - *approved
+
+  # ---------------------------------------------------------------- Impact
+  - name: metrics
+    label: "Impact figures"
+    folder: content/metrics
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: label
+    slug: "{{ '{{slug}}' }}"
+    summary: "{{ '{{label}}' }}: {{ '{{value}}' }}"
+    sortable_fields: [order, label]
+    editor: { preview: false }
+    description: "Only verified figures. An approved figure must have a value, a definition and an “as of” date."
+    fields:
+      - { label: "Label", name: label, widget: string }
+      - { label: "Value", name: value, widget: string, required: false, hint: "As it should appear, e.g. “1,250” or “12”. Never enter an estimate or sample number." }
+      - { label: "Definition", name: definition, widget: text, required: false, hint: "What exactly is counted." }
+      - { label: "As of", name: asOf, widget: datetime, required: false, time_format: false, date_format: "D MMMM YYYY", format: "YYYY-MM-DD" }
+      - *order
+      - *approved
+  - name: theoryOfChange
+    label: "Theory of Change steps"
+    folder: content/theory-of-change
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields: &simple
+      - { label: "Title", name: title, widget: string }
+      - { label: "Description", name: description, widget: text }
+      - *order
+      - *approved
+
+  # ---------------------------------------------------------------- Programs page lists
+  - name: journey
+    label: "Leadership journey stages"
+    folder: content/journey
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields: *simple
+  - name: offerings
+    label: "What we offer"
+    folder: content/offerings
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields: *simple
+  - name: partnerTypes
+    label: "Partner types"
+    folder: content/partner-types
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields: *simple
+
+  # ---------------------------------------------------------------- About & Alumni lists
+  - name: aboutStatements
+    label: "Vision, mission and purpose"
+    folder: content/about-statements
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: label
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, label]
+    editor: { preview: false }
+    fields:
+      - { label: "Label", name: label, widget: string }
+      - { label: "Text", name: text, widget: text }
+      - *order
+      - *approved
+  - name: values
+    label: "Core values"
+    folder: content/values
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, name]
+    editor: { preview: false }
+    fields:
+      - { label: "Value", name: name, widget: string }
+      - *order
+      - *approved
+  - name: alumniFeatures
+    label: "Alumni community features"
+    folder: content/alumni-features
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    slug: "{{ '{{slug}}' }}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { label: "Feature", name: title, widget: string }
+      - { label: "Status", name: status, widget: select, default: planned, options: [{ label: Planned, value: planned }, { label: Active, value: active }] }
+      - *order
+      - *approved
