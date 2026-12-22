@@ -20,7 +20,7 @@ import { OUTCOME_MESSAGES } from '../lib/contact-rules.js';
 
 // Load .env for local use (hosts set real environment variables instead).
 const envFile = path.resolve(import.meta.dirname, '..', '.env');
-if (existsSync(envFile)) process.loadEnvFile(envFile);
+if (existsSync(envFile) && process.env.NO_DOTENV !== 'true') process.loadEnvFile(envFile);
 
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(import.meta.dirname, '..', '_site'));
 const PORT = Number(process.env.PORT || 8080);

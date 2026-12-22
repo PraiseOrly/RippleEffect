@@ -1277,8 +1277,23 @@ main:focus {
 .feature p {
   margin-top: 12px;
 }
+
+/* ---------- Refinements after browser review ---------- */
+/* Track names are h2 on the Programs page (for heading order) but keep card size. */
+.track h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  letter-spacing: -0.01em;
+}
+/* The closing band always stands apart from whichever section precedes it. */
+.band {
+  background: var(--glow), var(--bg);
+  border-top: 1px solid var(--line);
+}
+.contact-details {
+  margin-top: 16px;
+}
 </style>
-  <script type="module" src="/assets/js/site.js?v=mxyxs43g"></script>
+  <script type="module" src="/assets/js/site.js?v=mxyxt5gn"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
