@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+eleventyComputed:
+  seoTitle: "{{ rea.pages.home.seoTitle }}"
+  seoDescription: "{{ rea.pages.home.seoDescription }}"
+---
+{%- import "macros.njk" as ui with context -%}
+{#- Every preview below reads the same entries as its full page; no copy is duplicated. -#}
+{%- set P = rea.pages -%}
+{%- set I = rea.items -%}
+{%- set home = P.home -%}
+{%- set parts = home.heading | splitHighlight(home.headingHighlight) -%}
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1>{{ parts[0] }}{% if parts[1] %}<span class="gt">{{ parts[1] }}</span>{% endif %}</h1>
+      {%- if home.intro %}<p class="lead">{{ home.intro }}</p>{% endif %}
+      <div class="btn-row hero__actions">
+      {%- for c in home.ctas %}
+        <a class="btn{% if not loop.first %} btn--outline{% endif %}" href="{{ c.href }}">{{ c.label }}</a>
+      {%- endfor %}
+      </div>
+    </div>
+    <div class="hero__art">
+      {{ ui.ripple("hero", 5, 64, true) }}
+      {{ ui.logo(rea.logos.hero, "", false, "hero__logo") }}
+    </div>
+  </div>
+</section>
+
+{{ ui.sectionOpen("about", P.about.heading, P.about.eyebrow, P.about.intro) }}
+  <a class="text-link" href="/about">More about REA</a>
+{{ ui.sectionClose() }}
+
+{%- if I.programs.length %}
+{{ ui.sectionOpen("programs", P.programs.heading, P.programs.eyebrow, "", true, I.programs | allDrafts) }}
+  {{ ui.trackCards(I.programs) }}
+{{ ui.sectionClose('<a class="text-link" href="/programs">Explore our programs</a>') }}
+{%- endif %}
+
+{%- if I.journey.length and P.programs.sections.journey %}
+{{ ui.sectionOpen("journey", P.programs.sections.journey.heading, "", "", false, I.journey | allDrafts) }}
+  {{ ui.steps(I.journey) }}
+{{ ui.sectionClose('<a class="text-link" href="/programs#journey">How the journey works</a>') }}
+{%- endif %}
+
+{{ ui.sectionOpen("partners", P.partners.heading, P.partners.eyebrow, P.partners.intro, true) }}
+  {%- if I.partners.length %}{{ ui.partnerLogos(I.partners.slice(0, 8), true) }}{% endif %}
+  <div class="btn-row foot-row{% if I.partners.length %} section__foot{% endif %}">
+    {%- for c in P.partners.ctas %}<a class="btn" href="{{ c.href }}">{{ c.label }}</a>{% endfor %}
+    <a class="text-link" href="/partners">See our partners</a>
+  </div>
+{{ ui.sectionClose() }}
+
+{{ ui.sectionOpen("alumni", P.alumni.heading, P.alumni.eyebrow, P.alumni.intro) }}
+  {%- if I.alumni.length %}{{ ui.alumniCards(I.alumni.slice(0, 3)) }}<div class="section__foot">{% endif %}
+  <a class="text-link" href="/alumni">Meet the alumni network</a>
+  {%- if I.alumni.length %}</div>{% endif %}
+{{ ui.sectionClose() }}
+
+{%- if I.metrics.length %}
+{{ ui.sectionOpen("impact", P.impact.heading, P.impact.eyebrow, P.impact.intro, true, I.metrics | allDrafts) }}
+  {{ ui.metricCards(I.metrics) }}
+{{ ui.sectionClose('<a class="text-link" href="/impact">See our impact</a>') }}
+{%- endif %}
+
+{{ ui.getInvolvedBand() }}

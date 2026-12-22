@@ -1,0 +1,53 @@
+{%- import "macros.njk" as ui with context -%}
+{%- set s = rea.settings -%}
+{%- set links = [
+  { href: "/about", label: "About" },
+  { href: "/programs", label: "Our Programs" },
+  { href: "/partners", label: "Our Partners" },
+  { href: "/alumni", label: "Alumni" },
+  { href: "/impact", label: "Our Impact" },
+  { href: "/get-involved", label: "Get Involved" }
+] -%}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/">{{ ui.logo(rea.logos.footer) }}<span>{{ s.siteName }}</span></a>
+      <p>{{ s.tagline }}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="footer-h">Explore</h2>
+      <ul class="footer-list">
+      {%- for l in links %}
+        <li><a href="{{ l.href }}">{{ l.label }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+
+    {%- if s.email or s.addressText or s.publishedSocials.length %}
+    <div>
+      <h2 class="footer-h">Contact</h2>
+      <ul class="footer-list">
+        {%- if s.email %}<li><a class="footer-icon-link" href="mailto:{{ s.email }}">{{ ui.icon("mail") }}{{ s.email }}</a></li>{% endif %}
+        {%- if s.addressText %}<li class="footer-icon-link">{{ ui.icon("pin") }}<span>{{ s.addressText }}</span></li>{% endif %}
+        {%- for so in s.publishedSocials %}
+        <li><a class="footer-icon-link" href="{{ so.url }}" rel="me noopener">{{ ui.icon("link") }}{{ so.label or so.platform }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+
+    {%- if env.showDrafts and s.hasPendingContact %}
+    <div class="is-draft footer-draft" data-entry="settings/contact" data-draft>
+      <h2 class="footer-h">Contact</h2>
+      <p>Contact email, address and social links have not been supplied or approved yet.</p>
+      {{ ui.badge() }}
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="wrap footer-base">
+    <p>© {{ env.year }} {{ s.siteName }}.</p>
+    {%- if s.privacyUrl %}<a href="{{ s.privacyUrl }}">Privacy policy</a>{% endif %}
+  </div>
+</footer>

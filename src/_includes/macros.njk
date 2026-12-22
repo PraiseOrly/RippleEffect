@@ -3,7 +3,7 @@
    {% import "macros.njk" as ui with context %}
    Every rendered entry carries data-entry="<collection>/<id>"; drafts also carry
    data-draft and a "Needs REA review" badge. Neither ever reaches the live site:
-   unapproved entries are removed in src/_data/content.js unless SHOW_DRAFTS=true.
+   unapproved entries are removed in src/_data/rea.js unless SHOW_DRAFTS=true.
    ========================================================================== #}
 
 {% macro badge(label="Needs REA review") -%}
@@ -102,11 +102,11 @@ data-entry="{{ e.marker }}"{% if e.draft %} data-draft{% endif %}
 
 {# Site-wide "Apply to a program" action. #}
 {% macro applyButton(outline=false, showStatus=false) -%}
-{%- if content.apply.open %}
-<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ content.apply.href }}"{% if content.apply.external %} rel="noopener"{% endif %}>Apply to a program</a>
+{%- if rea.apply.open %}
+<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ rea.apply.href }}"{% if rea.apply.external %} rel="noopener"{% endif %}>Apply to a program</a>
 {%- else %}
 {%- if showStatus %}<p class="apply-note">Applications are not currently open.</p>{% endif %}
-<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ content.apply.href }}">Register your interest</a>
+<a class="btn{% if outline %} btn--outline{% endif %}" href="{{ rea.apply.href }}">Register your interest</a>
 {%- endif %}
 {%- endmacro %}
 
@@ -214,7 +214,7 @@ data-entry="{{ e.marker }}"{% if e.draft %} data-draft{% endif %}
 
 {# Closing call to action; copy comes from the Get Involved page entry. #}
 {% macro getInvolvedBand(partnerFirst=false) -%}
-{%- set gi = content.pages["get-involved"] -%}
+{%- set gi = rea.pages["get-involved"] -%}
 <section class="band" aria-labelledby="band-title">
   {{ ripple("band", 5, 70, false, "band__rings") }}
   <div class="wrap band__inner">

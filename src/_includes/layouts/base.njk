@@ -1,4 +1,4 @@
-{%- set s = content.settings -%}
+{%- set s = rea.settings -%}
 {%- set fullTitle = seoTitle if seoTitle == s.siteName else (seoTitle + " | " + s.siteName) -%}
 {%- set path = canonicalPath or (page.url | cleanUrl) -%}
 {%- set canonical = env.siteUrl + path -%}
@@ -47,7 +47,7 @@
   {%- endif %}
   {% include "partials/header.njk" %}
   <main id="main" tabindex="-1">
-{{ content_html | safe if content_html else layoutContent | safe }}
+{{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
 </body>

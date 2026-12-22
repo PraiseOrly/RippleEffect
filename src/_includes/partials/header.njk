@@ -1,0 +1,36 @@
+{%- import "macros.njk" as ui with context -%}
+{%- set here = page.url | cleanUrl -%}
+{%- set nav = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/programs", label: "Our Programs" },
+  { href: "/partners", label: "Our Partners" },
+  { href: "/alumni", label: "Alumni" },
+  { href: "/impact", label: "Our Impact" },
+  { href: "/get-involved", label: "Get Involved", button: true }
+] -%}
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      {{ ui.logo(rea.logos.header, "", true) }}
+      <span class="brand__name">{{ rea.settings.siteName }}</span>
+    </a>
+
+    <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      {{ ui.icon("menu", "menu-btn__open") }}{{ ui.icon("close", "menu-btn__close") }}
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+      {%- for item in nav %}
+        <li><a href="{{ item.href }}" class="{{ 'btn' if item.button else 'nav-link' }}"{% if here == item.href or (navKey and navKey == item.href) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+
+    <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Switch colour theme">
+      {{ ui.icon("moon", "theme-btn__moon") }}{{ ui.icon("sun", "theme-btn__sun") }}
+    </button>
+  </div>
+</header>
