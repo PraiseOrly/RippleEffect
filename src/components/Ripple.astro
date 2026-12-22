@@ -1,0 +1,59 @@
+---
+/**
+ * The site's signature motif: concentric rings in the brand gradient.
+ * Always decorative (aria-hidden). `pulse` adds one slowly expanding ring,
+ * shown only when the visitor has not asked for reduced motion.
+ */
+interface Props {
+  id: string;
+  class?: string;
+  rings?: number;
+  inner?: number;
+  pulse?: boolean;
+}
+const { id, class: className, rings = 5, inner = 64, pulse = false } = Astro.props;
+const step = (196 - inner) / Math.max(rings - 1, 1);
+const radii = Array.from({ length: rings }, (_, i) => Math.round(inner + i * step));
+---
+
+<svg class:list={['ripple', className]} viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`rg-${id}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--g1)"></stop>
+      <stop offset="0.5" stop-color="var(--g3)"></stop>
+      <stop offset="1" stop-color="var(--g4)"></stop>
+    </linearGradient>
+  </defs>
+  <g stroke={`url(#rg-${id})`} stroke-width="1.5">
+    {radii.map((r, i) => <circle cx="200" cy="200" r={r} opacity={(0.9 - i * (0.6 / rings)).toFixed(2)} />)}
+    {pulse && <circle class="ripple__pulse" cx="200" cy="200" r={inner} />}
+  </g>
+</svg>
+
+<style>
+  .ripple {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ripple__pulse {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ripple__pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ripple-out 7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+  }
+  @keyframes ripple-out {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(3.05);
+      opacity: 0;
+    }
+  }
+</style>

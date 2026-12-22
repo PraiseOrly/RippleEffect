@@ -1,0 +1,247 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV } from '../lib/nav';
+
+const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+---
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <Logo width={34} eager />
+      <span class="brand__name">Ripple Effect Africa</span>
+    </a>
+
+    <button
+      type="button"
+      class="icon-btn menu-btn"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <Icon name="menu" class="menu-btn__open" />
+      <Icon name="close" class="menu-btn__close" />
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[{ btn: item.button, 'nav-link': !item.button }]}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Switch colour theme">
+      <Icon name="moon" class="theme-btn__moon" />
+      <Icon name="sun" class="theme-btn__sun" />
+    </button>
+  </div>
+</header>
+
+<script>
+  // Theme toggle: the inline script in <head> has already applied any saved choice.
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (media.matches ? 'dark' : 'light');
+  const label = () => {
+    if (!toggle) return;
+    const next = current() === 'dark' ? 'light' : 'dark';
+    toggle.setAttribute('aria-label', `Switch to ${next} theme`);
+    toggle.title = `Switch to ${next} theme`;
+  };
+  label();
+  media.addEventListener('change', label);
+  toggle?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('rea-theme', next);
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+    label();
+  });
+
+  // Mobile menu: a disclosure button with aria-expanded, closes on Escape and on navigation.
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('site-nav');
+  const setOpen = (open: boolean, returnFocus = false) => {
+    if (!menuBtn || !nav) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.dataset.open = String(open);
+    if (!open && returnFocus) menuBtn.focus();
+  };
+  menuBtn?.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+  });
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--hd);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--header-h);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 99px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--tx);
+    cursor: pointer;
+  }
+  .icon-btn :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  /* Show the icon for the theme you would switch TO. */
+  .theme-btn__sun {
+    display: var(--logo-dark);
+  }
+  .theme-btn__moon {
+    display: var(--logo-light);
+  }
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-link {
+    display: block;
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+    color: var(--mu);
+    text-decoration: none;
+    border-radius: 99px;
+  }
+  .nav-link:hover {
+    color: var(--tx);
+  }
+  .nav-link[aria-current='page'] {
+    color: var(--tx);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--g3);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .site-nav .btn {
+    margin-left: 8px;
+    min-height: 42px;
+    padding: 10px 18px;
+  }
+  .site-nav .btn[aria-current='page'] {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--g3);
+  }
+  .menu-btn {
+    display: none;
+  }
+  .menu-btn__close {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .menu-btn__close {
+    display: block;
+  }
+  .menu-btn[aria-expanded='true'] .menu-btn__open {
+    display: none;
+  }
+
+  @media (max-width: 899.98px) {
+    /* Without JavaScript the menu stays visible as a plain list under the bar. */
+    .header-bar {
+      flex-wrap: wrap;
+    }
+    .site-nav {
+      order: 3;
+      flex-basis: 100%;
+      padding: 0 0 16px;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .nav-link {
+      padding: 12px 8px;
+      font-size: 1.0625rem;
+      border-radius: 10px;
+    }
+    .nav-link[aria-current='page'] {
+      text-underline-offset: 6px;
+    }
+    .site-nav .btn {
+      margin: 10px 0 0;
+      justify-content: center;
+    }
+    :global(html.js) .menu-btn {
+      display: grid;
+    }
+    :global(html.js) .site-nav[data-open='false'],
+    :global(html.js) .site-nav:not([data-open]) {
+      display: none;
+    }
+    .theme-btn {
+      order: 2;
+    }
+    .menu-btn {
+      order: 2;
+    }
+  }
+  @media (max-width: 379.98px) {
+    .brand__name {
+      max-width: 8.5em;
+    }
+  }
+</style>
