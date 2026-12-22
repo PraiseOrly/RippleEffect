@@ -21,6 +21,8 @@ Everything below is either **missing** or **waiting for REA's approval**. Until 
 | **SVG logo** (vector), in versions for light and dark backgrounds | Missing. The site uses the 190 × 200 px PNGs from the draft, so the logo is never shown larger than 95 px. | Replace `src/assets/brand/logo-on-light.png` and `logo-on-dark.png` (developer). |
 | **Square app icon / favicon** artwork | Generated from the PNG logo for now | `src/assets/static/` (developer; re-run `node scripts/make-brand-assets.js`). |
 | **Social share image** (1200 × 630) | A provisional image was generated from the logo and approved headline | `src/assets/static/og-default.png` (developer). |
+| **Brand guidance**: official colour palette, typography guidance and any illustrations (requested in REA's content guide) | Missing. The site uses the draft's colours (adjusted for contrast) and Inter. | Developer updates `src/assets/css/global.css`. |
+| **Theory of Change graphic** (the content guide says REA will provide or approve one) | Missing. The site shows the five steps as a connected flow built from text. | Supply the graphic; developer adds it to the Impact page. |
 | **Photography** of REA participants and events, with consent | Missing. No stock photos of people are used. | Alumni photos go in through the CMS. Other photography needs a design change (developer). |
 
 ## 3. Wording waiting for approval
@@ -48,6 +50,12 @@ Section headings that appear only when their items are approved, also editable u
 - "The alumni community"
 - "Impact in numbers"
 - "Theory of Change"
+
+### Questions raised by REA's content guide
+
+- **Purpose statement:** the guide asks for vision, mission and core values, but the draft also has a **Purpose** statement. Should it stay?
+- **"What we offer":** the guide lists training, mentorship, workshops/masterclasses, leadership projects, networking, **industry exposure** and ongoing alumni engagement. *Industry exposure* is not among the eight offerings in the draft. Should it be added, and with what wording? The guide also asks REA to **confirm which offerings apply across all programs**.
+- **Theory of Change wording:** the guide describes it as showing how developing emerging leaders leads to individual growth, organizational contribution and wider impact across Africa. Please approve the five-step wording or supply the final narrative.
 
 ## 4. Facts and figures (none supplied)
 
@@ -78,4 +86,4 @@ Each of these appears in the footer, and on the Get Involved page where relevant
 | Confirmation shown after the form is sent: "Thank you, your message has been sent. We have received your message and will reply to the email address you gave." | Does not promise a reply time | `lib/contact-form-html.js` (developer) |
 | Alumni without a photo | Shown with their initials in a ring | Upload a photo in the CMS |
 | Partner logos | Always shown on a white tile so they stay legible in dark mode | Developer |
-| Apostrophes | Straight (') exactly as in the brief, e.g. "Africa's future." | **Page text** |
+| Apostrophes | Typographic (’), as in REA's content guide, e.g. “Africa’s future.” | **Page text** |
