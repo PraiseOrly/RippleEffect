@@ -51,9 +51,9 @@ if (form) {
   /** @param {FieldErrors} errors */
   const showFieldErrors = (errors) => {
     form.querySelectorAll('[data-error-for]').forEach((el) => {
-      const field = /** @type {keyof FieldErrors} */ (/** @type {HTMLElement} */ (el).dataset.errorFor);
+      const field = /** @type {HTMLElement} */ (el).dataset.errorFor ?? '';
       const control = /** @type {HTMLElement | null} */ (form.elements.namedItem(field));
-      const err = errors[field];
+      const err = errors[/** @type {keyof FieldErrors} */ (field)];
       el.replaceChildren();
       if (err) {
         const sr = document.createElement('span');

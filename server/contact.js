@@ -1,6 +1,6 @@
 // @ts-check
 /** Contact form: spam checks and sending through Resend (https://resend.com). */
-import { INQUIRY_TYPES, readValues, validate } from '../lib/contact-rules.js';
+import { INQUIRY_TYPES, readValues, validate } from '../src/assets/js/contact-rules.js';
 
 /** Real visitors take longer than this to fill in the form. */
 const MIN_FILL_MS = 3000;
@@ -23,7 +23,7 @@ export function isConfigured() {
 
 /**
  * @typedef {{ status: 'sent' }
- *   | { status: 'invalid', errors: import('../lib/contact-rules.js').FieldErrors }
+ *   | { status: 'invalid', errors: import('../src/assets/js/contact-rules.js').FieldErrors }
  *   | { status: 'rejected' } | { status: 'unavailable' } | { status: 'failed' }} SubmitResult
  */
 

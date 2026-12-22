@@ -16,7 +16,7 @@ import zlib from 'node:zlib';
 import { submitContact, isConfigured } from './contact.js';
 import { startAuth, finishAuth } from './cms-auth.js';
 import { renderContactForm } from '../lib/contact-form-html.js';
-import { OUTCOME_MESSAGES } from '../lib/contact-rules.js';
+import { OUTCOME_MESSAGES } from '../src/assets/js/contact-rules.js';
 
 // Load .env for local use (hosts set real environment variables instead).
 const envFile = path.resolve(import.meta.dirname, '..', '.env');

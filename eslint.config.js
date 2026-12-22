@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['_site/**', 'node_modules/**', 'test-results/**', 'playwright-report/**'] },
+  { ignores: ['.github/**', '_site/**', 'node_modules/**', 'test-results/**', 'playwright-report/**'] },
   js.configs.recommended,
   {
     files: ['**/*.js'],
@@ -14,7 +14,8 @@ export default [
     },
   },
   {
-    files: ['src/assets/js/**/*.js', 'lib/contact-rules.js'],
+    // Browser code, and test callbacks that run inside the page.
+    files: ['src/assets/js/**/*.js', 'tests/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
 ];

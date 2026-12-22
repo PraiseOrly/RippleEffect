@@ -6,7 +6,6 @@ import { renderContactForm } from './lib/contact-form-html.js';
 export default function (eleventyConfig) {
   // Static assets
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'assets/js' });
-  eleventyConfig.addPassthroughCopy({ 'lib/contact-rules.js': 'assets/js/contact-rules.js' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/static': '/' });
   eleventyConfig.addPassthroughCopy({
     'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2': 'assets/fonts/inter-latin-wght-normal.woff2',
