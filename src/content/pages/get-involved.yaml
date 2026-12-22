@@ -1,0 +1,13 @@
+seoTitle: Get Involved
+seoDescription: Be part of the ripple. Apply to a program, partner with us, or support the next generation of African leaders.
+eyebrow: Get Involved
+heading: Be part of the ripple
+intro: Apply to a program, partner with us, or support the next generation of African leaders.
+ctas:
+  - label: Partner with us
+    href: /get-involved?type=partnership#contact
+  - label: Contact us
+    href: "#contact"
+sections:
+  form:
+    heading: Contact us
