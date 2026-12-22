@@ -1,0 +1,56 @@
+---
+import DraftBadge from './DraftBadge.astro';
+
+/**
+ * A page section with an optional eyebrow, heading and intro.
+ * `draft` badges the heading when everything inside is awaiting approval (preview only).
+ * Callers must not render a Section at all when it has nothing to show.
+ */
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  alt?: boolean;
+  draft?: boolean;
+  marker?: string;
+  level?: 2 | 3;
+  class?: string;
+}
+const { id, eyebrow, heading, intro, alt = false, draft = false, marker, level = 2, class: className } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const headingId = id ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  class:list={['section', { 'section--alt': alt }, className]}
+  aria-labelledby={heading ? headingId : undefined}
+  data-section={marker}
+>
+  <div class="wrap">
+    {
+      (eyebrow || heading || intro) && (
+        <div class="section__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          {heading && (
+            <H id={headingId}>
+              {heading} {draft && <DraftBadge />}
+            </H>
+          )}
+          {intro && <p class="lead">{intro}</p>}
+        </div>
+      )
+    }
+    <div class:list={[{ section__body: Boolean(heading || intro) }]}>
+      <slot />
+    </div>
+    {
+      Astro.slots.has('foot') && (
+        <div class="section__foot">
+          <slot name="foot" />
+        </div>
+      )
+    }
+  </div>
+</section>

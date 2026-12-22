@@ -1,0 +1,150 @@
+---
+import DraftBadge from './DraftBadge.astro';
+import type { Visible } from '../lib/content';
+
+/**
+ * An ordered sequence. `journey`: numbered stages with colour-coded rules.
+ * `flow`: a connected chain (Theory of Change) with arrows between steps.
+ */
+interface Props {
+  items: Visible<'journey' | 'theoryOfChange'>[];
+  variant?: 'journey' | 'flow';
+  level?: 3 | 4;
+}
+const { items, variant = 'journey', level = 3 } = Astro.props;
+const H = `h${level}` as 'h3' | 'h4';
+---
+
+<ol class:list={['steps', `steps--${variant}`]}>
+  {
+    items.map((s, i) => (
+      <li
+        class:list={['steps__item', { 'is-draft': s.draft }]}
+        data-entry={s.marker}
+        data-draft={s.draft ? '' : undefined}
+        style={`--i:${i}`}
+      >
+        <span class="steps__num" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div>
+          <H class="steps__title">{s.data.title}</H>
+          <p>{s.data.description}</p>
+          {s.draft && <DraftBadge />}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  }
+  .steps__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 3px solid var(--g1);
+  }
+  .steps__item:nth-child(5n + 2) {
+    border-color: var(--g2);
+  }
+  .steps__item:nth-child(5n + 3) {
+    border-color: var(--g3);
+  }
+  .steps__item:nth-child(5n + 4) {
+    border-color: var(--g4);
+  }
+  .steps__item:nth-child(5n + 5) {
+    border-image: var(--grad) 1;
+  }
+  .steps__num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--grad);
+    color: var(--btx);
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  .steps__title {
+    font-size: 1.125rem;
+  }
+  .steps__item p {
+    color: var(--mu);
+    font-size: 0.9375rem;
+    margin: 4px 0 8px;
+  }
+
+  /* Flow: cards joined by arrows; horizontal on wide screens, vertical on narrow. */
+  .steps--flow {
+    gap: 28px;
+    grid-template-columns: 1fr;
+  }
+  .steps--flow .steps__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 20px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .steps--flow .steps__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 36px;
+    bottom: -26px;
+    width: 2px;
+    height: 24px;
+    background: var(--grad);
+  }
+  .steps--flow .steps__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    bottom: -28px;
+    border: 5px solid transparent;
+    border-top: 7px solid var(--g3);
+    border-bottom: 0;
+  }
+  .steps--flow .steps__num {
+    flex: none;
+  }
+  @media (min-width: 960px) {
+    .steps--flow {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+    .steps--flow .steps__item {
+      flex-direction: column;
+    }
+    .steps--flow .steps__item:not(:last-child)::after {
+      left: auto;
+      right: -26px;
+      bottom: auto;
+      top: 36px;
+      width: 24px;
+      height: 2px;
+    }
+    .steps--flow .steps__item:not(:last-child)::before {
+      left: auto;
+      right: -28px;
+      bottom: auto;
+      top: 32px;
+      border: 5px solid transparent;
+      border-left: 7px solid var(--g3);
+      border-right: 0;
+    }
+  }
+</style>

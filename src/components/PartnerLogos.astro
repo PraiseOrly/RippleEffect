@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import DraftBadge from './DraftBadge.astro';
+import type { Visible } from '../lib/content';
+
+/**
+ * Partner logos on light tiles in both themes, so dark-on-transparent logos
+ * stay legible in dark mode. `compact` hides descriptions (home preview).
+ */
+interface Props {
+  partners: Visible<'partners'>[];
+  compact?: boolean;
+}
+const { partners, compact = false } = Astro.props;
+---
+
+<ul class:list={['logos', { 'logos--compact': compact }]} role="list">
+  {
+    partners.map((p) => {
+      const img = (
+        <Image src={p.data.logo} alt={p.data.name} height={64} densities={[1, 2]} class="logos__img" />
+      );
+      return (
+        <li class:list={['logos__item', { 'is-draft': p.draft }]} data-entry={p.marker} data-draft={p.draft ? '' : undefined}>
+          {p.data.website ? (
+            <a class="logos__tile" href={p.data.website} rel="noopener">
+              {img}
+            </a>
+          ) : (
+            <div class="logos__tile">{img}</div>
+          )}
+          {!compact && p.data.description && <p class="logos__desc">{p.data.description}</p>}
+          {p.draft && <DraftBadge />}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+  .logos__item {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    justify-items: start;
+  }
+  .logos__tile {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 104px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+  .logos__img {
+    max-width: 100%;
+    max-height: 64px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .logos__desc {
+    color: var(--mu);
+    font-size: 0.875rem;
+  }
+</style>

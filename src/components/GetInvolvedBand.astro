@@ -1,0 +1,76 @@
+---
+/** Closing call to action used at the foot of most pages. Copy comes from the Get Involved page entry. */
+import Ripple from './Ripple.astro';
+import ApplyButton from './ApplyButton.astro';
+import { getPage } from '../lib/content';
+
+interface Props {
+  /** Put partnership first (Partners page). */
+  partnerFirst?: boolean;
+}
+const { partnerFirst = false } = Astro.props;
+const page = await getPage('get-involved');
+---
+
+<section class="band" aria-labelledby="band-title">
+  <Ripple id="band" class="band__rings" rings={5} inner={70} />
+  <div class="wrap band__inner">
+    {page.eyebrow && <p class="eyebrow">{page.eyebrow}</p>}
+    <h2 id="band-title">{page.heading}</h2>
+    {page.intro && <p class="lead">{page.intro}</p>}
+    <div class="btn-row band__actions">
+      {
+        partnerFirst ? (
+          <>
+            <a class="btn" href="/get-involved?type=partnership#contact">
+              Partner with us
+            </a>
+            <ApplyButton variant="outline" />
+          </>
+        ) : (
+          <>
+            <ApplyButton />
+            <a class="btn btn--outline" href="/get-involved?type=partnership#contact">
+              Partner with us
+            </a>
+          </>
+        )
+      }
+      <a class="btn btn--outline" href="/get-involved#contact">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: var(--glow), var(--bg2);
+    padding: clamp(64px, 9vw, 104px) 0;
+  }
+  .band__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+  .band h2 {
+    margin-bottom: 14px;
+  }
+  .band .lead {
+    margin: 0 auto;
+  }
+  .band__actions {
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .band__rings {
+    position: absolute;
+    width: 760px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+</style>

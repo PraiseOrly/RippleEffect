@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import DraftBadge from './DraftBadge.astro';
+import type { Visible } from '../lib/content';
+
+/** Alumni profiles. Production shows only approved profiles with confirmed consent. */
+interface Props {
+  alumni: Visible<'alumni'>[];
+  level?: 2 | 3;
+}
+const { alumni, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const tracks = new Map((await getCollection('programs')).map((p) => [p.id, p.data.title]));
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+---
+
+<ul class="grid grid--3" role="list">
+  {
+    alumni.map((a) => (
+      <li
+        class:list={['card', 'alum', { 'is-draft': a.draft }]}
+        data-entry={a.marker}
+        data-draft={a.draft ? '' : undefined}
+      >
+        {a.draft && <DraftBadge label={a.data.approved ? 'Needs consent confirmation' : 'Needs REA review'} />}
+        <div class="alum__ring">
+          {a.data.photo ? (
+            <Image
+              src={a.data.photo}
+              alt={a.data.photoAlt || `Portrait of ${a.data.name}`}
+              width={84}
+              height={84}
+              densities={[1, 2]}
+              class="alum__photo"
+            />
+          ) : (
+            <span class="alum__initials" aria-hidden="true">
+              {initials(a.data.name)}
+            </span>
+          )}
+        </div>
+        <H>{a.data.name}</H>
+        <p class="alum__meta">
+          {a.data.cohort} · {tracks.get(a.data.track.id) ?? ''}
+        </p>
+        {a.data.currentRole && <p class="alum__role">{a.data.currentRole}</p>}
+        <blockquote class="alum__quote">
+          <p>{a.data.testimonial}</p>
+        </blockquote>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .alum__ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--grad);
+    margin-bottom: 16px;
+  }
+  .alum__photo,
+  .alum__initials {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--card);
+  }
+  .alum__initials {
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--tx);
+  }
+  .alum__meta {
+    color: var(--mu);
+    font-size: 0.875rem;
+    margin-top: 4px;
+  }
+  .alum__role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .alum__quote {
+    margin: 14px 0 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--g2);
+    color: var(--tx);
+    font-size: 0.9375rem;
+  }
+</style>

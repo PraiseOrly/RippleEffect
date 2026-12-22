@@ -1,0 +1,72 @@
+---
+import Ripple from './Ripple.astro';
+
+/** Hero for inner pages: eyebrow, the page's single h1, intro, optional actions. Ripple rings echo the home hero. */
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  highlight?: string;
+  intro?: string;
+}
+const { eyebrow, heading, highlight, intro } = Astro.props;
+const idx = highlight ? heading.lastIndexOf(highlight) : -1;
+const before = idx >= 0 ? heading.slice(0, idx) : heading;
+const accent = idx >= 0 ? heading.slice(idx, idx + highlight!.length) : '';
+const after = idx >= 0 ? heading.slice(idx + highlight!.length) : '';
+---
+
+<section class="page-hero">
+  <Ripple id="page-hero" class="page-hero__rings" rings={6} inner={40} />
+  <div class="wrap page-hero__inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{before}{accent && <span class="gt">{accent}</span>}{after}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    {
+      Astro.slots.has('default') && (
+        <div class="btn-row page-hero__actions">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--glow);
+    padding: clamp(56px, 9vw, 104px) 0 clamp(48px, 7vw, 80px);
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero__inner {
+    position: relative;
+  }
+  .page-hero h1 {
+    max-width: 18ch;
+    font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.75rem);
+  }
+  .page-hero .lead {
+    margin-top: 18px;
+  }
+  .page-hero__actions {
+    margin-top: 28px;
+  }
+  .page-hero__rings {
+    position: absolute;
+    width: min(560px, 90vw);
+    right: max(-180px, -14vw);
+    top: 50%;
+    translate: 0 -50%;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  @media (max-width: 700px) {
+    .page-hero__rings {
+      width: 360px;
+      right: -170px;
+      top: 30%;
+      opacity: 0.35;
+    }
+  }
+</style>

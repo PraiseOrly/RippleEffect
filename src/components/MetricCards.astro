@@ -1,0 +1,77 @@
+---
+import DraftBadge from './DraftBadge.astro';
+import type { Visible } from '../lib/content';
+
+/**
+ * Impact figures: value, label, definition and "as of" date.
+ * A metric with no value is never shown in production; in preview it shows an em dash,
+ * never a sample number.
+ */
+interface Props {
+  metrics: Visible<'metrics'>[];
+  level?: 2 | 3;
+}
+const { metrics, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const fmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul class="grid metrics" role="list">
+  {
+    metrics.map((m) => (
+      <li class:list={['card', 'metric', { 'is-draft': m.draft }]} data-entry={m.marker} data-draft={m.draft ? '' : undefined}>
+        {m.draft && <DraftBadge />}
+        <p class="metric__value">
+          {m.data.value ? (
+            <span class="gt">{m.data.value}</span>
+          ) : (
+            <>
+              <span aria-hidden="true">—</span>
+              <span class="metric__missing">Value not supplied yet</span>
+            </>
+          )}
+        </p>
+        <H class="metric__label">{m.data.label}</H>
+        {m.data.definition && <p class="metric__def">{m.data.definition}</p>}
+        {m.data.asOf && (
+          <p class="metric__asof">
+            As of <time datetime={m.data.asOf.toISOString().slice(0, 10)}>{fmt.format(m.data.asOf)}</time>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .metric__value {
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .metric__missing {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mu);
+    letter-spacing: 0;
+  }
+  .metric__label {
+    margin-top: 10px;
+    font-size: 1.0625rem;
+  }
+  .metric__def {
+    color: var(--mu);
+    font-size: 0.875rem;
+    margin-top: 6px;
+  }
+  .metric__asof {
+    color: var(--mu);
+    font-size: 0.8125rem;
+    margin-top: 10px;
+  }
+</style>
