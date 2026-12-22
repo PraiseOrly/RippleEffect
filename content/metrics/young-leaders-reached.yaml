@@ -1,6 +1,6 @@
 label: Young leaders reached
-value: ""
-definition: ""
-asOf: ""
+value: 1,234
+definition: CMS test definition of what is counted.
+asOf: 2026-11-30
 order: 1
-approved: false
+approved: true
